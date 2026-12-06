@@ -234,7 +234,7 @@ for f in glob.glob("content*.json"):
     MT=None
     if os.path.exists(_sf):
         MT=json.load(open(_sf)).get("midterm")
-    sblock=""; cnt3={}
+    sblock=""; pblock=""; cnt3={}
     for i,l in enumerate(c["lectures"]):
         g=l.get("g")
         if groups and g:
@@ -275,6 +275,20 @@ for f in glob.glob("content*.json"):
             else: msg="لسه ما اتأكدش: المحاضرة دي ما اتراجعتش كلها."
             parts.append(f'<p class="noful">{msg}</p>')
         sblock+=f'<article class="full" id="s{i+1}">{head}'+"".join(parts)+'</article>'
+        # print-only block: the sheet's own questions with their answers
+        pkey = "paper" if sh.get("paper") else ("worked" if sh.get("worked") else "pts")
+        pitems = [] if sh.get("status") == "empty_verified" else (sh.get(pkey) or [])
+        phead = f'<div class="fh"><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3></div>'
+        if pitems:
+            plist = "".join(_li(x, n, pkey) for n, x in enumerate(pitems))
+            pblock += (f'<div class="psheet" id="p{i+1}">{phead}'
+                       '<div class="pfld">الاسم/ ..............................................................................</div>'
+                       '<div class="pfld">الكود/ ..............................................................................</div>'
+                       '<div class="pfld">رقم المجموعة/ ..................................................................</div>'
+                       f'<ul class="shl">{plist}</ul></div>')
+        else:
+            pblock += (f'<div class="psheet" id="p{i+1}">{phead}'
+                       '<p class="noful">المحاضرة دي مفيش فيها شيت أسئلة على المنصة.</p></div>')
 
     _p2=lambda x: " ".join(y for y in x if y) if isinstance(x,list) else x
     mblock=""
@@ -302,6 +316,7 @@ for f in glob.glob("content*.json"):
       f'<div id="msum"><nav class="chips">{chips}</nav>{lec}</div>'
       f'<div id="mfull" style="display:none">{fblock}</div>'
       f'<div id="msh" style="display:none">{sblock}</div>'
+      f'<div id="psheets" style="display:none">{pblock}</div>'
       f'<div id="mmid" style="display:none">{mblock}</div>'
       '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار محاضرة معينة، أو سيبها «كل المحاضرات».</p>'
       '<div class="qsel"><select id="qlec" onchange="quizStart()"><option value="all">كل المحاضرات</option>'+qopts+'</select></div>'
