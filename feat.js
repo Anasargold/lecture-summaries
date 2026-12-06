@@ -45,6 +45,7 @@
       +'ul{padding-inline-start:22px;margin:8px 0}li{margin:7px 0;font-size:14px}'
       +'p{font-size:14px;margin:8px 0}.num{display:none}.fh{margin-bottom:6px}'
       +'.shn{color:#555;font-size:13.5px}.noful{color:#666;font-size:13px}'
+      +'.shl li .ans{display:block;margin-top:4px;padding:5px 8px;border-radius:8px;background:#f2fbf5;border:1px solid #cdebd8;font-size:13px;color:#111}.shl li .ans b{color:#15803d}'
       +'footer{margin-top:26px;border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#777;text-align:center}'
       +'@media print{body{margin:12mm}}';
     var doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+name+'</title><style>'+css+'</style></head><body>'

@@ -55,6 +55,8 @@ h1{font-size:30px;line-height:1.35;margin:12px 0 6px;font-weight:800}
 @media(max-width:640px){.mode{flex:1 1 46%;font-size:13.5px;padding:10px 6px}}
 .shn{color:var(--mut);font-size:14px;line-height:1.7;margin:2px 0 10px}
 .shl{margin:0;padding-inline-start:20px}.shl li{margin:7px 0;line-height:1.8}
+.shl li .ans{display:block;margin-top:5px;padding:7px 10px;border-radius:10px;background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.28);color:var(--ink);font-size:13.5px;line-height:1.75}
+.shl li .ans b{color:#4ade80;font-weight:800}
 article.full .fh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 article.full .fh h3{font-size:17px;margin:0}
 .askbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
@@ -220,6 +222,11 @@ for f in glob.glob("content*.json"):
         else:
             fblock+=f'<article class="full" id="f{i+1}"><div class="fh"><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3></div></div><p class="noful">النص الكامل للمحاضرة دي لسه مش متاح.</p></article>'
     # ---- sheets mode ----
+    ANS={}
+    _af=f"ans_{c['id']}.json"
+    if os.path.exists(_af):
+        ANS=json.load(open(_af))
+        ANS={k:{kk:{int(n):t for n,t in (vv or {}).items()} for kk,vv in v.items()} for k,v in ANS.items()}
     SH={}
     _sf=f"sheets_{c['id']}.json"
     if os.path.exists(_sf):
@@ -241,18 +248,24 @@ for f in glob.glob("content*.json"):
         head=f'<div class="fh"><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3></div><button class="dl" style="margin-top:0" onclick="dl(\'sheet\',{i+1})">تحميل الشيت PDF</button></div>'
         def _pt(x):
             return " ".join(y for y in x if y) if isinstance(x,list) else x
+        AN=ANS.get(str(i+1)) or {}
+        def _li(x,n,key):
+            a=(AN.get(key) or {}).get(n)
+            inner=H(_pt(x))
+            if a: inner+=f'<span class="ans"><b>الإجابة:</b> {H(a)}</span>'
+            return f"<li>{inner}</li>"
         parts=[]
         if sh.get("note"): parts.append(f'<p class="shn">{H(sh["note"])}</p>')
         if sh.get("paper"):
-            parts.append('<p class="shn"><b>الشيت</b></p><ul class="shl">'+"".join(f"<li>{H(_pt(x))}</li>" for x in sh["paper"])+"</ul>")
+            parts.append('<p class="shn"><b>الشيت</b></p><ul class="shl">'+"".join(_li(x,n,"paper") for n,x in enumerate(sh["paper"]))+"</ul>")
             if sh.get("pts"):
                 parts.append('<p class="shn"><b>اللي اتجمع من الفيديو</b></p>')
         for b in (sh.get("blocks") or []):
             parts.append(f'<p class="shn"><b>{H(b["title"])}</b></p><ul class="shl">'+"".join(f"<li>{H(_pt(x))}</li>" for x in b["items"])+"</ul>")
         if sh.get("pts"):
-            parts.append('<ul class="shl">'+"".join(f"<li>{H(_pt(x))}</li>" for x in sh["pts"])+"</ul>")
+            parts.append('<ul class="shl">'+"".join(_li(x,n,"pts") for n,x in enumerate(sh["pts"]))+"</ul>")
         if sh.get("worked"):
-            parts.append('<p class="shn"><b>تمارين محلولة</b> — اتحلّت جوه المحاضرة نفسها، مش شيت مسلَّم.</p><ul class="shl">'+"".join(f"<li>{H(_pt(x))}</li>" for x in sh["worked"])+"</ul>")
+            parts.append('<p class="shn"><b>تمارين محلولة</b> — اتحلّت جوه المحاضرة نفسها، مش شيت مسلَّم.</p><ul class="shl">'+"".join(_li(x,n,"worked") for n,x in enumerate(sh["worked"]))+"</ul>")
         if MT and MT.get("idx")==i+1:
             parts.append('<p class="noful">دي محاضرة مراجعة ميدتيرم — أسئلة المراجعة في خانة «مراجعة ميدتيرم» فوق.</p>')
         if not parts:
