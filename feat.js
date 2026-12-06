@@ -48,7 +48,8 @@
       +'.shl li .ans{display:block;margin-top:4px;padding:5px 8px;border-radius:8px;background:#f2fbf5;border:1px solid #cdebd8;font-size:13px;color:#111}.shl li .ans b{color:#15803d}'
       +'.pfld{font-size:14px;font-weight:700;margin:14px 0 0}.psheet .fh{display:none}'
       +'footer{margin-top:26px;border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#777;text-align:center}'
-      +'@media print{body{margin:12mm}}';
+      +'@media print{body{margin:12mm}}'
+      +(kind==='sheet'?'.fh{display:none}':'');
     var doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+name+'</title><style>'+css+'</style></head><body>'
       +'<h1>'+(window.SUBJ_TITLE||'ذاكرها')+'</h1><h2>'+head+'</h2>'+c.innerHTML
       +((kind==='sheet')?'':'<footer>ذاكرها — من تصميم Anas</footer>')+'</body></html>';
