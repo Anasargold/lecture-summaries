@@ -170,6 +170,7 @@ MENU=('<div class="mnav"><button class="mbtn" id="mbtn" type="button" aria-label
  '<a href="mistakes.html">أخطائي <i>‹</i></a>'
  '<a href="quizzes.html">الكويزات <i>‹</i></a>'
  '<a href="ask.html">اسأل في مادة <i>‹</i></a>'
+ '<button class="mcls" type="button" onclick="mtog(1);document.getElementById(\'tsw\').classList.add(\'open\')">الستايل</button>'
  '<button class="mcls" type="button" onclick="mtog(1)">اقفل القائمة</button>'
  '</div></div>')
 MENU_JS='''<script>
