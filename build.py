@@ -1,6 +1,24 @@
 import json,html,glob,os
 import themes
 H=html.escape
+def Hn(x):
+    return str(x).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+BI_CSS="""
+/* bilingual blocks for the English course: English first, Arabic under it */
+.lec p.s.en{margin:12px 0 4px}
+.lec p.s.ar{color:var(--mut);font-size:14px;margin:0 0 10px;line-height:1.95}
+.en{display:block;direction:ltr;text-align:left;unicode-bidi:isolate}
+.lec ul.bi li .ar{display:block;color:var(--mut);font-size:13.5px;margin-top:3px}
+article.full .bi{margin:0 0 15px}
+article.full p.en{direction:ltr;text-align:left;unicode-bidi:isolate;color:#d9defa;font-size:15.5px;margin:0 0 4px;line-height:1.95}
+article.full p.ar{color:var(--mut);font-size:14.5px;margin:0;line-height:2}
+article.full ol.bi{direction:ltr;padding-inline-start:26px;margin:8px 0 0}
+article.full ol.bi li{margin:0 0 13px;font-size:14.5px}
+article.full ol.bi li .en{color:#d9defa;font-size:15px;line-height:1.85}
+article.full ol.bi li .ar{display:block;direction:rtl;text-align:right;color:var(--mut);font-size:14px;margin-top:3px}
+.ov p.en{direction:ltr;text-align:left;unicode-bidi:isolate;margin:6px 0 4px}
+.ov p.ar{color:var(--mut);font-size:14px;margin:0 0 4px}
+"""
 subjects=[
  ("business","مبادئ إدارة الأعمال","📊",9),
  ("law","مبادئ القانون","⚖️",9),
@@ -161,9 +179,9 @@ s.classList.toggle('open',open);if(b)b.classList.toggle('on',open);
 document.documentElement.style.overflow=open?'hidden':'';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')mtog(1);});
 </script>'''
-def page(title,body):
+def page(title,body,extra_css=""):
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ذاكرها — {H(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet"><script>try{{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"night");var _pf=localStorage.getItem("font");if(_pf&&_pf!=="f0")document.documentElement.setAttribute("data-font",_pf)}}catch(e){{}}</script>
-<style>{CSS}</style><style>{themes.THEMES_CSS}</style><link rel="icon" href="{themes.FAVICON}"></head><body>{MENU}{themes.SWITCHER_HTML}<div class="wrap"><div class="brand">{themes.LOGO_SVG}<b>ذاكرها</b><span>ملخصات الفرقة الأولى</span></div></div>{body}<footer><div class="wrap">من تصميم <b>Anas</b></div></footer>{MENU_JS}{themes.SWITCHER_JS}</body></html>"""
+<style>{CSS}</style><style>{themes.THEMES_CSS}{extra_css}</style><link rel="icon" href="{themes.FAVICON}"></head><body>{MENU}{themes.SWITCHER_HTML}<div class="wrap"><div class="brand">{themes.LOGO_SVG}<b>ذاكرها</b><span>ملخصات الفرقة الأولى</span></div></div>{body}<footer><div class="wrap">من تصميم <b>Anas</b></div></footer>{MENU_JS}{themes.SWITCHER_JS}</body></html>"""
 cards=""
 for idx,(sid,name,ic,cnt) in enumerate(subjects):
     num_=str(idx+1)
@@ -176,7 +194,7 @@ home=f'<div class="wrap"><header class="top"><span class="badge">الفرقة ا
 open("index.html","w").write(page("ملخصات المواد",home))
 FULL={}
 for _f in glob.glob("full_*.json"):
-    _c=json.load(open(_f)); FULL[_c["id"]]=[bool(x["paras"]) for x in _c["lectures"]]
+    _c=json.load(open(_f)); FULL[_c["id"]]=[bool(x["paras"] or x.get("qa")) for x in _c["lectures"]]
 for f in glob.glob("content*.json"):
     c=json.load(open(f))
     chips="".join(f'<a href="#l{i+1}">{H(l["n"])}</a>' for i,l in enumerate(c["lectures"]))
@@ -185,7 +203,14 @@ for f in glob.glob("content*.json"):
     lec=""
     cnt={}
     for i,l in enumerate(c["lectures"]):
-        pts="".join(f"<li>{H(p)}</li>" for p in l["pts"])
+        if l.get("s_en"):
+            pts="".join(f'<li><span class="en" dir="ltr" lang="en">{Hn(en)}</span><span class="ar">{Hn(ar)}</span></li>' for en,ar in zip(l["pts_en"],l["pts"]))
+            pts=f'<ul class="bi">{pts}</ul>'
+            sintro=f'<p class="s en" dir="ltr" lang="en">{Hn(l["s_en"])}</p><p class="s ar">{Hn(l["s"])}</p>'
+        else:
+            pts="".join(f"<li>{H(p)}</li>" for p in l["pts"])
+            pts=f"<ul>{pts}</ul>"
+            sintro=f'<p class="s">{H(l["s"])}</p>'
         g=l.get("g")
         if groups and g:
             cnt[g]=cnt.get(g,0)+1
@@ -200,7 +225,7 @@ for f in glob.glob("content*.json"):
             if gt: lec+=f'<h2 class="gh" id="g-{H(g)}">{H(gt[0]["title"])}</h2>'
         op=" open" if i==0 else ""
         fl=f'<a class="fl" href="{c["id"]}.html#full{i+1}">النص الكامل للمحاضرة</a>' if i<len(fullavail) and fullavail[i] else '<span class="noful">النص الكامل لسه مش متاح للمحاضرة دي.</span>'
-        lec+=f'<details class="lec" id="l{i+1}"{op}><summary><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3><span class="src">{H(l["src"])}</span></div><label class="done" onclick="event.stopPropagation()"><input type="checkbox" class="dk" data-i="{i+1}" onclick="event.stopPropagation()" onchange="markDone()">خلصت</label><span class="arr">⌄</span></summary><div class="body"><p class="s">{H(l["s"])}</p><ul>{pts}</ul>{fl}<div class="ntbox"><div class="ntl"><span>ملاحظاتي على المحاضرة</span><span class="nts" id="nts{i+1}"></span></div><textarea class="nt" data-i="{i+1}" id="nt{i+1}" rows="3" placeholder="اكتب ملاحظاتك هنا. بتتحفظ على جهازك انت بس ومحدش تاني بيشوفها." oninput="saveNote({i+1})"></textarea></div><button class="dl" onclick="dl(\'lec\',{i+1})">تحميل المحاضرة PDF</button></div></details>'
+        lec+=f'<details class="lec" id="l{i+1}"{op}><summary><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3><span class="src">{H(l["src"])}</span></div><label class="done" onclick="event.stopPropagation()"><input type="checkbox" class="dk" data-i="{i+1}" onclick="event.stopPropagation()" onchange="markDone()">خلصت</label><span class="arr">⌄</span></summary><div class="body">{sintro}{pts}{fl}<div class="ntbox"><div class="ntl"><span>ملاحظاتي على المحاضرة</span><span class="nts" id="nts{i+1}"></span></div><textarea class="nt" data-i="{i+1}" id="nt{i+1}" rows="3" placeholder="اكتب ملاحظاتك هنا. بتتحفظ على جهازك انت بس ومحدش تاني بيشوفها." oninput="saveNote({i+1})"></textarea></div><button class="dl" onclick="dl(\'lec\',{i+1})">تحميل المحاضرة PDF</button></div></details>'
     FULLD={}
     _ff=f"full_{c['id']}.json"
     if os.path.exists(_ff):
@@ -216,8 +241,15 @@ for f in glob.glob("content*.json"):
             gt=[x for x in groups if x["k"]==g]
             if gt: fblock+=f'<h2 class="gh">{H(gt[0]["title"])}</h2>'
         fd=FULLD.get(i)
-        if fd and fd["paras"]:
-            ps="".join(f'<p>{H(p)}</p>' for p in fd["paras"])
+        if fd and (fd.get("paras") or fd.get("qa")):
+            if fd.get("qa"):
+                _q=fd["qa"]
+                _items="".join(f'<li><span class="en" dir="ltr" lang="en">{Hn(en)}</span><span class="ar">{Hn(ar)}</span></li>' for en,ar in _q["items"])
+                ps=f'<p class="en" dir="ltr" lang="en">{Hn(_q["intro"][0])}</p><p class="ar">{Hn(_q["intro"][1])}</p><ol class="bi">{_items}</ol>'
+            elif fd.get("paras_en"):
+                ps="".join(f'<div class="bi"><p class="en" dir="ltr" lang="en">{Hn(en)}</p><p class="ar">{Hn(ar)}</p></div>' for en,ar in zip(fd["paras_en"],fd["paras"]))
+            else:
+                ps="".join(f'<p>{H(p)}</p>' for p in fd["paras"])
             fblock+=f'<article class="full" id="f{i+1}"><div class="fh"><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3></div></div>{ps}</article>'
         else:
             fblock+=f'<article class="full" id="f{i+1}"><div class="fh"><div class="num">{num}</div><div><span class="k">{H(l["n"])}</span><h3>{H(l["t"])}</h3></div></div><p class="noful">النص الكامل للمحاضرة دي لسه مش متاح.</p></article>'
@@ -304,9 +336,12 @@ for f in glob.glob("content*.json"):
     else:
         mblock='<article class="full"><p class="noful">المادة دي مفيهاش فيديو مراجعة ميدتيرم على المنصة.</p></article>'
     qopts="".join(f'<option value="{i+1}">{H(l["n"])} — {H(l["t"])}</option>' for i,l in enumerate(c["lectures"]))
+    ovbox=(f'<div class="ov"><h2>ملخص المادة</h2><p class="en" dir="ltr" lang="en">{Hn(c["overview_en"])}</p><p class="ar">{Hn(c["overview"])}</p></div>'
+      if c.get("overview_en") else
+      f'<div class="ov"><h2>ملخص المادة</h2><p>{H(c["overview"])}</p></div>')
     body=(f'<div class="wrap"><a class="back" href="index.html">› كل المواد</a>'
       f'<header class="top" style="padding-top:10px"><span class="badge">{c["count"]} محاضرات</span><h1>{H(c["title"])}</h1></header>'
-      f'<div class="ov"><h2>ملخص المادة</h2><p>{H(c["overview"])}</p></div>'
+      f'{ovbox}'
       '<div class="modes"><button class="mode on" data-m="sum" onclick="setMode(\'sum\')">التلخيصات</button>'
       '<button class="mode" data-m="full" onclick="setMode(\'full\')">المحاضرة الكاملة</button>'
       '<button class="mode" data-m="sh" onclick="setMode(\'sh\')">الشيتات</button>'
@@ -323,7 +358,7 @@ for f in glob.glob("content*.json"):
       '<p class="shn" id="qcnt" style="margin:6px 0 0"></p>'
       '<button class="qbtn" onclick="quizStart()">ابدأ الكويز</button><div id="qarea"></div></div></div></div>'
       '<script src="modes.js"></script><script>window.SUBJ='+json.dumps(c["id"])+';window.SUBJ_TITLE='+json.dumps(c["title"])+';</script><script src="quiz-data.js"></script><script src="quizgen-data.js"></script><script src="quiztag-data.js"></script><script src="feat.js"></script>')
-    open(c["id"]+".html","w").write(page(c["title"],body))
+    open(c["id"]+".html","w").write(page(c["title"],body,BI_CSS if c.get("overview_en") else ""))
 print(os.listdir("."))
 
 # ---- search data for the ask page ----

@@ -2,109 +2,220 @@
  "id": "english",
  "title": "لغة أجنبية (1)",
  "count": 9,
- "overview": "كورس إنجليزي الأعمال (Business English). كل وحدة بتغطي موضوع من عالم الشغل مع جرامر مرتبط بيه: B2B و B2C والـ marketing mix، الاجتماعات، الشركات الناشئة، دورات الأعمال والبطالة، والعرض والطلب والتضخم. الجرامر بيمشي معاها: الأسماء وأنواعها والجمع، وبعدها الأفعال والأزمنة.",
+ "overview": "كورس إنجليزي الأعمال (Business English). كل وحدة بتاخد موضوع من عالم الشغل ومعاها الجرامر اللي بيخصه: B2B و B2C والـ marketing mix، والاجتماعات، والشركات الناشئة، ودورات الأعمال والبطالة، والعرض والطلب والتضخم. والجرامر بيمشي معاها: الأسماء وأنواعها، وبعدها الجمع، وبعدها الأفعال والأزمنة.",
  "lectures": [
   {
    "n": "المحاضرة الأولى",
    "t": "Business English: B2B و B2C",
    "src": "11 دقيقة",
-   "s": "بداية كورس إنجليزي الأعمال (English for Specific Purposes). الهدف القراءة والكتابة والاستماع والكلام في سياق الشغل، مع الوحدة الأولى.",
+   "s": "دي أول محاضرة في كورس إنجليزي الأعمال. الكورس بيدرّس English for Specific Purposes (ESP)، يعني الإنجليزي اللي محتاجه المتعلم لمجاله المهني، عشان يقرا ويكتب ويسمع ويتكلم في الشغل ويبني عليه كارير. وبعدها بتاخد الوحدة الأولى: B2B و B2C، والـ marketing mix، وجرامر الأسماء.",
    "pts": [
-    "الفرق بين B2B (شركة تبيع لشركة) و B2C (شركة تبيع للمستهلك).",
-    "الـ marketing mix أو الأربع P: Product، Price، Place، Promotion.",
-    "جرامر: الأسماء (common nouns و proper nouns).",
-    "ESP: إنجليزي مخصص لاحتياجات المتعلمين المهنية."
+    "الـ ESP هو إنجليزي مبني على احتياجات المتعلم المهنية: المهارات المتخصصة ومهام شغله هو، عشان يدرس دلوقتي ويشتغل في المجال ده بعدين.",
+    "B2B يعني business to business: تجارة بين شركات، مش بين شركة والناس.",
+    "B2C يعني business to consumer: الشركة بتبيع سلع أو خدمات للفرد اللي هيستخدمها.",
+    "الموديلين في الآخر بيوصلوا لنفس الحاجة: منتجات وخدمات بتوصل للناس. اللي بيختلف هو الطريق والأدوات اللي كل واحد بيستخدمها.",
+    "المزارع اللي بيبيع محصول الفراولة كله لمورّع بسعر أقل ده B2B. ونفس المزارع لما يفتح كشك ويبيع سلال فراولة للأفراد بسعر أعلى ده B2C: فلوس أكتر في السلة، لكن وقت أطول بكتير.",
+    "الـ B2B محتاج علاقات طويلة وموثوقة مع السوق، وسياسات تسويق وإعلان واضحة تخلي المشترين يرجعوا تاني.",
+    "البراند هو الاسم والهوية اللي بيدّي المنتج صفات مميزة تفصله عن البراندات التانية، فيبقى سهل نتكلم عنه ونتواصل عنه ونسوّقه.",
+    "الـ marketing mix أو الأربع P: Product (المنتج إيه)، Price (سعره كام)، Place (بيتباع فين)، Promotion (الحملة شغالة إزاي).",
+    "جرامر: الأسماء، والفرق بين common nouns و proper nouns."
+   ],
+   "s_en": "This is the first lecture of the Business English course. It teaches English for Specific Purposes (ESP): the English a learner needs for their own professional field, so they can read, write, listen and speak at work and build a career on it. The lecture then takes Unit 1: B2B and B2C, the marketing mix, and the grammar of nouns.",
+   "pts_en": [
+    "ESP (English for Specific Purposes) is English built around the learner's professional needs: the specialist skills and the tasks of their own job, so they can study now and work in that field later.",
+    "B2B means business to business: trade between companies, not between a company and the public.",
+    "B2C means business to consumer: the company sells goods or services to the individual who will use them.",
+    "Both models end the same way, with products and services reaching people. What differs is the route and the tools each one uses.",
+    "A farmer who sells the whole strawberry crop to a distributor at a lower price is doing B2B. The same farmer who opens a stand and sells baskets of strawberries to individuals at a higher price is doing B2C: more money per basket, but far more time.",
+    "B2B needs long, trusted relationships with the market, plus clear marketing and advertising policies that keep buyers coming back.",
+    "A brand is the name and identity that give a product special features and set it apart from other brands, so it is easy to talk about, communicate and market.",
+    "The marketing mix, or the four Ps: Product (what it is), Price (how much it costs), Place (where it is sold), Promotion (how the campaign works).",
+    "Grammar: nouns, and the difference between common nouns and proper nouns."
    ]
   },
   {
    "n": "المحاضرة الثانية",
    "t": "Unit 2: Meetings",
    "src": "5 دقائق",
-   "s": "الاجتماعات في الشغل: إحصائيات وفوايد ونصايح.",
+   "s": "الوحدة التانية عن الاجتماعات في الشغل: بتاخد وقت قد إيه، وفايدتها إيه، وإزاي نخليها تستاهل وقتها. جرامر: proper nouns لأيام الأسبوع والشهور والمناسبات.",
    "pts": [
-    "الاجتماع بيطول من 30 لـ 60 دقيقة، وبنحضر حوالي 10 اجتماعات في الأسبوع.",
-    "الموظفين بيضيعوا ساعتين في الأسبوع في اجتماعات غير مفيدة.",
-    "فوايد الاجتماعات: ربط الزملاء، مشاركة الأفكار، دعم الابتكار.",
-    "نصايح لاجتماع ناجح: هدف واضح وجدول أعمال (agenda).",
-    "جرامر: أسماء الأيام والشهور والمناسبات كـ proper nouns."
+    "من سنة 2000 الوقت اللي بنقضيه في الاجتماعات بيزيد حوالي 10% كل سنة. الاجتماع العادي بياخد من 30 لـ 60 دقيقة، وبنحضر حوالي 10 اجتماعات في الأسبوع.",
+    "دراسة في أمريكا بتقول إن الموظفين بيضيعوا حوالي ساعتين في الأسبوع في اجتماعات ملهاش لازمة، وده بيوصل لحوالي 400 مليار دولار إنتاجية ضايعة في السنة.",
+    "بس الاجتماعات ليها فوايد برضو: بتربط الزملاء ببعض، وبتشارك الأفكار، وبتدعم الابتكار والإبداع.",
+    "نصايح لاجتماع مفيد: هدف واضح، وجدول أعمال (agenda) تبعته قبل الاجتماع، ووقت محدد للنقاش عشان الكلام ما يطولش بلا نهاية، وتكتب ملاحظات، وتقفل بقرارات عملية (action points) للحاجات اللي هتتعمل بعد كده.",
+    "نصيحة كمان: خلي الاجتماعات في يوم واحد في الأسبوع. ده بيحل بعض المشاكل من غير اجتماع أصلاً.",
+    "جرامر: أيام الأسبوع والشهور والمناسبات والمواسم كلها proper nouns."
+   ],
+   "s_en": "Unit 2 is about meetings at work: how much time they take, what they are good for, and how to make them worth the time. Grammar: proper nouns for days, months and occasions.",
+   "pts_en": [
+    "Since 2000 the time we spend in meetings has grown by about 10% every year. An average meeting runs 30 to 60 minutes, and we attend about 10 of them a week.",
+    "A study in the United States says employees lose about two hours a week to pointless meetings, which comes to roughly $400 billion of lost productivity a year.",
+    "Meetings still have benefits: they connect colleagues, share ideas and support innovation and creativity.",
+    "Tips for a productive meeting: give it a clear purpose, have an agenda and share it before the meeting, set a fixed discussion time so the debate cannot run on forever, take notes, and end with action points for what happens next.",
+    "Another tip: hold meetings on one day of the week only. That solves some issues without a meeting at all.",
+    "Grammar: days of the week, months, festivals and seasons are proper nouns."
    ]
   },
   {
    "n": "المحاضرة الثالثة",
    "t": "Unit 3: Startups",
    "src": "8 دقائق",
-   "s": "يعني إيه شركة ناشئة، وإزاي بتبدأ ولماذا بتفشل.",
+   "s": "الوحدة التالتة عن الشركات الناشئة: يعني إيه startup، وبيبدأ إزاي، وبيتموّل إزاي، وليه كتير منها بيفشل. جرامر: الجمع (plural nouns) وأسماء الجمع (collective nouns).",
    "pts": [
-    "Startup: شركة جديدة بتبدأ غالباً من غرفة نوم أو مكتب صغير في البيت.",
-    "أمثلة: فيسبوك (مارك زوكربيرج من سكن الجامعة) وآبل (ستيف جوبز في جراج والده).",
-    "صعوبة المنافسة مع شركات أكبر خبرة.",
-    "التمويل الجماعي (crowdfunding) زي Kickstarter، وأسباب فشل الشركات الناشئة.",
-    "جرامر: الجمع (plural nouns) وأسماء الجمع (collective nouns)."
+    "الستارت أب شركة جديدة لسه بادئة. عادةً بتبدأ صغيرة: أوضة نوم، أو مكتب صغير في البيت، أو جراج.",
+    "أمثلة من المحاضرة: مارك زوكربيرج بدأ فيسبوك من أوضة السكن في هارفرد، وستيف جوبز بدأ آبل في جراج والده.",
+    "صعب جداً تنافس شركات عندها خبرة، وصعب تجيب تمويل، فبعض المؤسسين بيستخدموا التمويل الجماعي (crowdfunding): الجمهور هو اللي بيموّل الفكرة على منصة زي Kickstarter.",
+    "مشاكل تانية بتقابل الشركات الناشئة: الغش المالي، وقلة الخبرة الإدارية.",
+    "حوالي 50% من الشركات الناشئة بتفشل في خلال خمس سنين، و25% في السنة الأولى. السبب الغالب إنها بتقدّم منتج أو خدمة محدش عايزها.",
+    "اللي بينجح: أوبر بدأت سنة 2009، والنهارده بتحقق أرباح 62.5 مليار دولار.",
+    "المحاضرة بتتكلم كمان عن بيل جيتس: هو وصديق طفولته بول ألن أسسوا مايكروسوفت سنة 1975، وبقت أكبر شركة سوفت ويير في العالم. فضل مدير تنفيذي لحد 2000، وبعدها رئيس مجلس إدارة ورئيس المهندسين، وساب رئاسة المجلس في فبراير 2014. دلوقتي بيشتغل من خلال مؤسسة بيل وميليندا جيتس في التغير المناخي والصحة العامة والتنمية والتعليم.",
+    "جرامر: أسماء الجمع، وقواعد تكوينها، والجمع اللي مابيمشيش على القاعدة."
+   ],
+   "s_en": "Unit 3 is about startups: what a startup is, how one begins, how it gets funded, and why so many of them fail. Grammar: plural nouns and collective nouns.",
+   "pts_en": [
+    "A startup is a new company that has just begun. It usually starts small: a bedroom, a small office at home, or a garage.",
+    "Examples from the lecture: Mark Zuckerberg started Facebook from his dorm room at Harvard, and Steve Jobs started Apple in his father's garage.",
+    "It is very hard to compete with companies that already have experience, and hard to raise money, so some founders use crowdfunding: the public funds the idea on a platform such as Kickstarter.",
+    "Other problems startups run into: financial fraud, and a lack of managerial experience.",
+    "About 50% of startups fail within five years, and 25% within the first year. The usual reason is that they offer a product or a service nobody wants.",
+    "The ones that make it: Uber started in 2009 and today reports a profit of $62.5 billion.",
+    "The lecture also profiles Bill Gates: he and his childhood friend Paul Allen founded Microsoft in 1975, and it became the largest software company in the world. He was CEO until 2000, then chairman and chief software architect, and he stepped down as chairman in February 2014. He now works through the Bill & Melinda Gates Foundation on climate change, public health, development and education.",
+    "Grammar: plural nouns, the rules for forming them, and the plurals that break the rule."
    ]
   },
   {
    "n": "المحاضرة الرابعة",
    "t": "Business Cycles: دورات الأعمال والبطالة",
    "src": "11 دقيقة",
-   "s": "إزاي الاقتصاد بيمر بفترات نجاح وفترات صعبة، وإزاي ده بيأثر على الشركات والأفراد.",
+   "s": "إزاي الاقتصاد بيمر بسنين حلوة وسنين صعبة، وإزاي ده بيوصل للشركات والناس. جرامر: مصطلحات دورات الأعمال والبطالة.",
    "pts": [
-    "Business cycle: فترات النجاح والمعاناة والأرباح المتوسطة اللي بتمر بيها الشركات.",
-    "اقتصاد قوي: بطالة منخفضة وتضخم منخفض وأجور مرتفعة.",
-    "البطالة: معدل 5% معناه أن تقريباً كل من يريد العمل ويقدر عليه بيشتغل.",
-    "نفس الخدمة ممكن تكون غير مجدية في وقت ومربحة جداً في وقت تاني، بسبب حالة الاقتصاد."
+    "دورة الأعمال هي الفترات اللي بتمر بيها الشركات: نجاح، وتعثر، وأرباح متوسطة، وده بيأثر على كل فرد.",
+    "نفس الخدمة ممكن تكون مش مجدية في وقت، وبعد فترة تجيب فلوس كتير. الشركة والخدمة ما اتغيروش، اللي اتغير هو الاقتصاد.",
+    "الاقتصاد القوي: بطالة قليلة، وتضخم قليل، وأجور عالية، ومعظم الشركات في حالة ازدهار (boom).",
+    "الدورة جزء منها خارج إرادة أي شركة: لما المستهلكين معاهم فلوس أكتر بيصرفوا أكتر، فالشركات بتكسب أكتر، والاقتصاد بيكبر.",
+    "العكس هو الانكماش: لما الاقتصاد يضعف، الناس بتفقد شغلها وما تقدرش تدفع فواتيرها، فالشركات ما بتلاقيش زباين وما تقدرش تكمل.",
+    "الشركات بتنمو فترة وبعدها تنكمش. الانكماش ممكن يكون نزول بسيط أو ركود عميق، وفي الركود الأجور بتقل والاقتصاد بيقف والناتج المحلي بينزل، وده أخطر من الانكماش العادي.",
+    "أصحاب الأعمال لازم يتوقعوا إن القوة الشرائية تقل، والطلب ينزل، والعمالة تتسرّح، والبطالة تزيد.",
+    "البطالة معناها إنك مش شغال مع إنك قادر تشتغل. ونسبة البطالة هي الرقم اللي الاقتصاديين بيقروا بيه الاقتصاد: بطالة عالية معناها الاقتصاد مش شغال كويس، وبطالة قليلة معناها الاقتصاد متماسك.",
+    "بطالة صفر حاجة غير واقعية. العمالة الكاملة معناها إن البطالة قليلة جداً: تقريباً كل اللي عايز يشتغل وقادر بيشتغل، والقليل اللي مش شغال خارج السوق باختياره، زي الدراسة أو رعاية العيلة أو المرض.",
+    "نسبة بطالة حوالي 5% معناها إن تقريباً كل اللي عايز يشتغل وقادر على الشغل لاقي شغل."
+   ],
+   "s_en": "How the economy moves through good years and hard years, and how that reaches companies and people. Grammar: the vocabulary of business cycles and unemployment.",
+   "pts_en": [
+    "The business cycle is the run of success, hardship and average profits that companies pass through in their economic life, and it touches every individual.",
+    "The same service can be uneconomic at one moment and very profitable later. The company and the service did not change; the economy did.",
+    "A strong economy: low unemployment, low inflation, high wages, and most companies in a boom.",
+    "The cycle comes partly from outside any single company's control: when consumers have more money they spend more, companies earn more, and the economy grows.",
+    "The reverse is a downturn: when the economy weakens, people lose work and cannot pay their bills, so businesses cannot find buyers and cannot keep operating.",
+    "Companies grow for a while and then contract. The contraction can be a mild decline or a deep recession; in a recession wages fall, the economy stalls and GDP drops, which is more serious than an ordinary contraction.",
+    "Business owners have to expect purchasing power to fall, demand to drop, workers to be let go and unemployment to rise.",
+    "Unemployment means not working while being able to work. The unemployment rate is the number economists read the economy by: high unemployment means the economy is not working well, low unemployment means it is holding up.",
+    "Zero unemployment is unrealistic. Full employment means unemployment is very low: almost everyone who wants work and can work has a job, and the few who are not working are out of the market by choice, through study, caring for family or illness.",
+    "An unemployment rate of about 5% means almost everyone who wants work and can work has one."
    ]
   },
   {
    "n": "المحاضرة الخامسة",
    "t": "العرض والطلب والتضخم",
    "src": "14 دقيقة",
-   "s": "إزاي العرض والطلب بيأثروا على الأسواق والأسعار، والتضخم، وبعدها جرامر الأفعال.",
+   "s": "إزاي العرض والطلب بيحددوا الأسعار، والتضخم والانكماش بيعملوا إيه في الفلوس، وجرامر الأفعال والأزمنة.",
    "pts": [
-    "لما الطلب يزيد والمعروض يقل السعر بيغلى، ولما الطلب يقل والمعروض كتير السعر بينزل.",
-    "التضخم (inflation): زيادة الأسعار ونزول القوة الشرائية للعملة.",
-    "الانكماش (deflation): عكس التضخم، قيمة العملة بتزيد.",
-    "جرامر: الأفعال والأزمنة، المضارع المستمر والمضارع التام (present continuous و present perfect)."
+    "العرض والطلب بيوصفوا قوة المشترين مقابل المتاح: كام مستهلك عايز الحاجة، مقابل الشركات تقدر تبيع منها قد إيه.",
+    "طلب عالي وعرض محدود بيرفعوا السعر، وطلب قليل وعرض كتير بينزلوا السعر.",
+    "لما الحاجة المطلوبة تبقى قليلة، الشركات مفيش عندها منافسة فبترفع السعر والعملاء بيدفعوا أكتر. ولما تبقى متوفرة بكتير، المنافسة بتنزّل الأسعار.",
+    "تكنيك تسويقي من المحاضرة: شركة ممكن تمنع توفر لعبة الكل عايزها، فالطلب يفضل عالي والسعر يفضل عالي.",
+    "الطلب بييجي قبل المنافسة. المكرونة بتباع بـ 10 دولار، وبعدها 6، وبعدها 4، لحد ما السعر يوصل لحاجة الكل يقدر عليها.",
+    "التضخم: أسعار النهارده أعلى من زمان لأن الفلوس بتفقد قيمتها مقابل الكمية الكلية للسلع والإنتاج. البنوك المركزية بترد على زيادة السكان بإنها تطبع فلوس أكتر، ولما العملة المتداولة تزيد كل وحدة بتبقى قيمتها أقل.",
+    "الانكماش (deflation) هو العكس: العملة بتزيد قيمتها لأن المتداول منها أقل، فنفس المبلغ بيشتري أكتر.",
+    "جرامر: الأفعال والأزمنة، والمضارع المستمر (present continuous) والمضارع التام (present perfect)."
+   ],
+   "s_en": "How supply and demand set prices, what inflation and deflation do to money, and the grammar of verbs and tenses.",
+   "pts_en": [
+    "Supply and demand describe the strength of buyers against what is available: how many consumers want something, against how much of it companies can sell.",
+    "High demand with limited supply raises prices; low demand with plenty of supply lowers them.",
+    "When something people want is scarce, companies have no competition, so they raise the price and customers pay more. When it is plentiful, competition forces prices down.",
+    "Marketing technique from the lecture: a company can hold back supply of a game everyone wants, so demand stays high and the price holds.",
+    "Demand comes before competition. Pasta sold at $10, then $6, then $4, until the price reaches what everyone can afford.",
+    "Inflation: today's prices are higher than in the past because money loses value against the total quantity of goods and production. Central banks answer population growth by issuing more money, and once more currency is in circulation each unit is worth less.",
+    "Deflation is the opposite: the currency gains value because there is less of it in circulation, so the same amount buys more.",
+    "Grammar: verbs and tenses, the present continuous and the present perfect."
    ]
   },
   {
    "n": "مراجعة الميدتيرم",
    "t": "Revision: مراجعة بالإنجليزي",
    "src": "10 دقائق",
-   "s": "مراجعة بأسئلة اختيار من متعدد بالإنجليزي على الوحدات الأولى.",
+   "s": "محاضرة مراجعة: أسئلة اختيار من متعدد بالإنجليزي على الوحدات الأولى، والإجابة الصحيحة مع كل سؤال.",
    "pts": [
     "B2B و B2C، مع أمثلة.",
-    "الاجتماعات: مدة الاجتماع، الوقت الضائع، الفوايد والنصايح.",
-    "الشركات الناشئة: تعريفها، Kickstarter، أسباب الفشل.",
+    "الاجتماعات: بتاخد وقت قد إيه، والوقت الضايع، والفوايد والنصايح.",
+    "الشركات الناشئة: التعريف، وKickstarter، وأسباب الفشل.",
     "الجمع في الإنجليزي: mice و wives و toys وغيرها."
+   ],
+   "s_en": "A revision lecture: multiple-choice questions in English on the first units, with the correct answer given for each one.",
+   "pts_en": [
+    "B2B and B2C, with examples.",
+    "Meetings: how long they take, the time wasted, the benefits and the tips.",
+    "Startups: the definition, Kickstarter, and the reasons they fail.",
+    "Plurals in English: mice, wives, toys and others."
    ]
   },
   {
    "n": "المحاضرة السابعة",
    "t": "Supply and Demand + Unit 8: Inflation",
    "src": "36 دقيقة",
-   "s": "محاضرة طويلة بتفصّل العرض والطلب بأمثلة من السوق، وبتدخل على التضخم ودور البنك المركزي، وبعدها جرامر الأفعال والأزمنة.",
+   "s": "محاضرة طويلة بتفصّل العرض والطلب بأمثلة من السوق، وبعدها تدخل على التضخم ودور البنك المركزي، وتقفل بجرامر الأفعال والأزمنة.",
    "pts": [
-    "العرض والطلب نموذج اقتصادي بيفسّر إزاي بتتحدد الأسعار والكميات في الأسواق، وهو من أساسيات الاقتصاد الجزئي الحديث.",
-    "أمثلة على طلب مرتفع: السمارت فونز والاكسسوارات، منتجات العناية بالبشرة، الباروكة والوصلات، المكملات الغذائية والفيتامينات، أجهزة البيت الذكية، السماعات اللاسلكية، أجهزة الجيم، الإير فراير وأجهزة المطبخ، ومنتجات الأطفال، ومعدات المكتب المنزلي.",
-    "أمثلة على تغيّر الطلب مع السعر: الناس بتحوّل للمواصلات العامة لما البنزين يغلى، والشراء بيزيد في تخفيضات الموبايل، وأسعار الفاكهة بتنزل في موسمها زي المانجو، وتذاكر السينما بتغلى في الويك إند.",
-    "لما المعروض يبقى محدود الشركات بترفع السعر لأن مفيش منافسين والمنتج مطلوب بشدة، والعملاء بيدفعوا أكتر. ولما المعروض يبقى وفير بتبدأ المنافسة والأسعار تنزل.",
-    "الطلب بييجي قبل المنافسة: مثال المكرونة بسعر 10 دولار، وبعدها 6، وبعدها 4، والسعر يفضل ينزل لحد ما يبقى في متناول الكل.",
-    "الوحدة الثامنة (التضخم): أسعار النهارده أعلى من الماضي بسبب التضخم وانخفاض قيمة النقود نسبةً للكمية والإنتاج، والبنوك المركزية بتطبع فلوس أكتر لمواجهة النمو السكاني، فبتقل قيمة العملة نفسها.",
-    "جرامر: الأفعال (action words)، المضارع البسيط للحقائق والعادات والمواعيد المرتبة، تصريف فعل be (am/is/are)، المضارع المستمر للحاجات اللي بتحصل دلوقتي أو المخططة، وhave/has للملكية."
+    "العرض والطلب موديل اقتصادي بيفسّر إزاي الأسعار والكميات بتتحدد في الأسواق للسلع والخدمات والموارد، وهو من أساسيات الاقتصاد الجزئي الحديث.",
+    "الطلب هو قوة المشترين: العملاء عايزين ومحتاجين إيه، مقابل المتاح واللي الشركات تقدر تبيعه.",
+    "عشرة حاجات المحاضرة بتذكرها كطلب عالي: السمارت فونز واكسسوارات الموبايل، ومنتجات العناية بالبشرة، والوصلات والباروكة، والمكملات والفيتامينات، وأجهزة البيت الذكية، والسماعات اللاسلكية، وأجهزة الجيم، والإير فراير وأجهزة المطبخ الذكية، ومنتجات الأطفال، ومعدات المكتب المنزلي.",
+    "الطلب بيتحرك إزاي مع السعر: لما البنزين يغلى الناس بتحوّل للمواصلات العامة، ولما أسعار الموبايلات تنزل الشراء بيزيد، والفاكهة والخضار بترخص في موسمها زي المانجو، وتذاكر السينما بتغلى في الويك إند لأن الطلب عالي.",
+    "العرض القليل معناها مفيش منافسة: المصنّعين بيرفعوا السعر لأن اللي بيبيعوه مطلوب ومفيش منافس، والعملاء بيدفعوا أكتر. والعرض الكتير بيجيب منافسة وأسعار أقل.",
+    "مين بييجي الأول، الطلب ولا المنافسة؟ الطلب بييجي الأول، والمنافسة بتيجي بعد العرض. المكرونة بتباع بـ 10 دولار، وبعدها 6، وبعدها 4، لحد ما السعر يبقى في متناول الكل.",
+    "الوحدة التامنة، التضخم: أسعار النهارده أعلى من زمان بسبب التضخم، وهو نزول قيمة الفلوس مقابل الكمية الكلية للسلع والإنتاج.",
+    "البنوك المركزية: زيادة السكان خلتها تصدر وتطرح فلوس أكتر، لأن قلة الفلوس المتداولة بتسبب ذعر وانكماش اقتصادي. فبتطبع أوراق وعملات معدنية أكتر بجدول محدد، وبزيادة العملة المتداولة قيمة كل وحدة بتقل. وده هو التضخم.",
+    "مثال المحاضرة: بلي أحمر ورمادي وأخضر، من الشائع للنادر. لو ضاعفت عدد البلي، قيمة كل واحدة بتقل مع إن مفيش حاجة تانية اتغيرت. والأجور ممكن تزيد في الوقت اللي القوة الشرائية بتقل فيه.",
+    "الانكماش (deflation) عكس التضخم: فلوس أقل متداولة معناها كل وحدة قيمتها أعلى، فنفس القروش بتشتري أكتر.",
+    "جرامر: أفعال الحركة، والمضارع البسيط للحقائق والعادات والمواعيد المرتبة، وفعل be (am, is, are)، والمضارع المستمر للحاجات اللي بتحصل دلوقتي أو المخططة، وhave/has للملكية."
+   ],
+   "s_en": "A long lecture that works through supply and demand with real market examples, then moves to inflation and the role of central banks, and closes with the grammar of verbs and tenses.",
+   "pts_en": [
+    "Supply and demand is an economic model that explains how prices and quantities of goods, services and resources are set in markets; it is one of the foundations of modern microeconomics.",
+    "Demand is the strength of buyers: what customers want and need, measured against what is available and what companies can sell.",
+    "Ten things the lecture lists as high demand: smartphones and phone accessories, skincare, hair extensions and wigs, supplements and vitamins, smart home devices, wireless headphones, home fitness equipment, air fryers and smart kitchen appliances, baby products, and home-office equipment.",
+    "How demand moves with price: when petrol gets expensive people switch to public transport, a phone price drop brings more phone buying, fruit and vegetables get cheaper in season like mangoes, and cinema tickets cost more at the weekend because demand is high.",
+    "Scarce supply means no competition: manufacturers raise the price because what they sell is wanted and there is no rival, and customers pay more. Plentiful supply brings competition and lower prices.",
+    "Which comes first, demand or competition? Demand comes first, and competition follows the supply. Pasta sold at $10, then $6, then $4, until the price is within everyone's reach.",
+    "Unit 8, inflation: today's prices are higher than in the past because of inflation, the fall in the value of money relative to the total quantity of goods and production.",
+    "Central banks: population growth pushed them to create and release more money, because too little money in circulation causes panic and economic downturns. They issue more notes and coins on a fixed schedule, and more currency in circulation means each unit is worth less. That is inflation.",
+    "The lecture's example: red, grey and green marbles, from common to rarest. Double the number of marbles and each one is worth less, even though nothing else changed. Wages can rise while purchasing power falls.",
+    "Deflation is the opposite of inflation: less money in circulation means each unit is worth more, so the same coins buy more.",
+    "Grammar: action verbs, the simple present for facts, habits and timetables, the verb be (am, is, are), the present continuous for things happening now or already planned, and have/has for possession."
    ]
   },
   {
    "n": "المحاضرة الثامنة",
    "t": "Returning a Phone Call",
    "src": "16 دقيقة",
-   "s": "المحاضرة عن إزاي ترد المكالمات في شغل البيزنس (returning a phone call)، ونبرة المكالمة وطريقة الرد حسب اللي بتكلمه، وبعدها جرامر الماضي البسيط.",
+   "s": "المحاضرة عن إزاي تعاود الاتصال في الشغل: نبرة المكالمة، وإزاي الرد بيتغير حسب اللي اتصل، وبعدها جرامر الماضي البسيط.",
    "pts": [
-    "خبراء البيزنس عندهم وقت فراغ ضئيل في المكتب للرد على المكالمات، لكن لازم يعاودوا الاتصال بالزملاء المتخصصين في المجال لو الموضوع ليه أهمية مهنية.",
-    "المعاودة بتحصل عادة رداً على رسالة مكالمة أو ملخص قصير بيتسجل لما الشخص ما يقدرش يرد، وبيوضح سبب الاتصال من الأساس.",
-    "لازم تمسك نبرة المكالمة والاتجاه: ودّي، طبيعي، أو تنافسي. والوضع الانفعالي وطريقة الرد بتتغير حسب لو اللي بيكلمك زميل أو صاحب أو منافس، ولازم الرد يكون مناسب للغرض.",
-    "الاحترام المتبادل أساسي في المكالمة، والعلاقات بتتأثر بطريقة الرد، وموضوعات المنافسة زي الأسعار بتحتاج أسلوب مختلف.",
-    "جرامر: الماضي البسيط للتعبير عن حاجة حصلت في الماضي أو حكاية، والأفعال المنتظمة بتاخد ed والأفعال الشاذة بتتغير شكلها.",
-    "الواجب: صفحة واحدة كحد أقصى عن الفرق بين القاعدة القانونية والقاعدة الأخلاقية، فيها الفكرة الأساسية في سطرين، 3-5 مصطلحات قانونية جديدة، أهم 3 نقط، ومثال عملي من الحياة."
+    "خبراء الأعمال عندهم وقت فراغ ضئيل جداً في المكتب لمعاودة الاتصال، مع إنهم مشغولين اليوم كله.",
+    "وبرضو بيعاودوا الاتصال، لأن لازم ترد على زملاء متخصصين في المجال كلموك في موضوع ليه أهمية مهنية.",
+    "المعاودة عادةً بترد على رسالة مكالمة أو ملخص قصير بيتسجل لما المتخصص ما يقدرش يرد، وبتوضح سبب الاتصال من الأساس.",
+    "النبرة والسلوك: ودّي، طبيعي، أو تنافسي. والوضع الانفعالي وطريقة الرد بيتغيروا حسب مين اللي كلمك: زميل، صاحب، ولا منافس، والرد لازم يناسب الغرض.",
+    "الاحترام المتبادل أساسي. العلاقات بتتأثر بطريقة ردك، والمواضيع التنافسية زي الأسعار محتاجة أسلوب مختلف.",
+    "جرامر: الماضي البسيط لحاجة حصلت في الماضي أو لحكاية. الأفعال المنتظمة بتاخد ed-، والأفعال الشاذة بيتغير شكلها.",
+    "الواجب: صفحة واحدة كحد أقصى عن الفرق بين القاعدة القانونية والقاعدة الأخلاقية، فيها الفكرة الأساسية في سطرين، و3 لـ 5 مصطلحات قانونية جديدة، وأهم 3 نقط، ومثال عملي من الحياة."
+   ],
+   "s_en": "The lecture is about returning a phone call at work: the tone of the call, how the reply changes with who called, and then the grammar of the past simple.",
+   "pts_en": [
+    "Business experts have very little free time in the office to return calls, even though they are busy all day.",
+    "They still call back, because it is necessary to return the call of fellow industry specialists who contacted them about a matter of professional significance.",
+    "A return call usually answers a business call message or a short summary left when a professional could not take the call, and it makes clear why the contact started.",
+    "Tone and attitude: friendly, natural or competitive. The emotional register and the way you answer change with who called, a colleague, a friend or a competitor, and the reply has to suit the purpose.",
+    "Mutual respect is essential. Relationships are affected by how you answer, and competitive subjects such as prices need a different approach.",
+    "Grammar: the simple past for something that happened in the past or for telling a story. Regular verbs add -ed, and irregular verbs change form.",
+    "The assignment: one page maximum on the difference between a legal rule and a moral rule, with the central idea in two lines, three to five new legal terms, the top three takeaways, and one real-life example."
    ]
   },
   {
@@ -113,13 +224,23 @@
    "src": "15 دقيقة",
    "s": "المحاضرة عن كتابة الإيميل في الشغل، وليه الإيميل المحترف مهم للشركة، وبعدها جرامر المستقبل والأفعال المساعدة.",
    "pts": [
-    "التكنولوجيا بقت جزء أساسي في شغل البيزنس وفي حياة الأفراد لأنها مريحة وموثوقة وفعّالة، وأشهر أدوات الشغل: الرسائل النصية، الإيميل، سكان الملفات، ومكالمات سكايب.",
-    "الإيميل المكتوب بعناية بيلاقي تقدير من شركاء العمل والعملاء والعملاء المحتملين، ولازم يكون محدد وواضح عشان المستقبل يستوعب المعلومات.",
+    "التكنولوجيا بقت جزء أساسي في حياة الشغل وحياة الأفراد لأنها مريحة وموثوقة وفعّالة. الأدوات الشائعة: الرسائل النصية، والإيميل، وسكان الملفات، ومكالمات سكايب.",
+    "الإيميل المكتوب بعناية بيلاقي تقدير من شركاء العمل والعملاء والعملاء المحتملين، ولازم يكون محدد وواضح عشان اللي بيقراه يستوعب المعلومات.",
     "إيميل الرد لازم يقدّم إجابات ومعلومات مفيدة على الأسئلة اللي اتبعتت قبل كده، بناءً على الإيميل السابق.",
-    "الإيميل غير المحترف بيدي صورة سلبية وممكن يأثر على سمعة المنظمة وأدائها، فالأفضل إن الإيميل يكون مفيد ويساعد المستقبل.",
-    "جرامر: زمن المستقبل البسيط (will) للحاجات اللي لسه ما حصلتش، وصيغة be going to للخطط، والمضارع البسيط للمواعيد المرتبة.",
-    "الأفعال المساعدة: can للمقدرة، could الماضي منها وبتُستخدم كمان في الطلب المؤدب، وmay وmight للاحتمال والاستئذان."
+    "الإيميل غير المحترف بيدّي صورة سلبية وممكن يأثر على سمعة المنظمة وأدائها، فالأفضل إن الإيميل يبقى مفيد ويساعد اللي بيقراه.",
+    "جرامر: المستقبل البسيط بـ will للحاجات اللي لسه ما حصلتش، و be going to للخطط، والمضارع البسيط للمواعيد المرتبة.",
+    "الأفعال المساعدة: can للمقدرة، وcould الماضي منها وبتُستخدم كمان في الطلب المؤدب، وmay وmight للاحتمال والاستئذان."
+   ],
+   "s_en": "The lecture is about writing email at work, why a professional email matters to a company, and then the grammar of the future and modal verbs.",
+   "pts_en": [
+    "Technology is now a major part of professional life and personal life because it is convenient, reliable and efficient. The common tools: text messaging, email, scanning files and Skype calls.",
+    "An email written with care is valued by business partners, clients and potential clients, and it has to be specific and clear so the reader can take the information in.",
+    "A reply email has to give useful answers and information to the questions that were already sent, based on the earlier email.",
+    "An unprofessional email leaves a negative impression and can affect the reputation and the performance of the whole organisation, so the email should be useful and should help the reader.",
+    "Grammar: the future simple with will for things that have not happened yet, be going to for plans, and the simple present for timetabled events.",
+    "Modal verbs: can for ability, could as its past form and for polite requests, and may and might for possibility and permission."
    ]
   }
- ]
+ ],
+ "overview_en": "Business English. Each unit takes a topic from the world of work and pairs it with the grammar that goes with it: B2B and B2C and the marketing mix, meetings, startups, business cycles and unemployment, and supply, demand and inflation. The grammar moves along with them: nouns and their types, then plurals, then verbs and tenses."
 }
