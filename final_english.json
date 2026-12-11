@@ -1,0 +1,760 @@
+{
+ "note": "بنك أسئلة الفاينل — كل سؤال مع إجابته.",
+ "banks": [
+  {
+   "title": "QUESTION BANK — English Language",
+   "sub": "65 صح/خطأ · 32 اختيار من متعدد · 4 مقالي · 9 أكمل الفراغ",
+   "pdf": "fin/english-question-bank.pdf",
+   "groups": [
+    {
+     "title": "صح أو خطأ (65)",
+     "items": [
+      {
+       "q": "B2B means one business sells goods or services to another business.",
+       "a": "صح",
+       "n": 1
+      },
+      {
+       "q": "B2B and B2C use the same business model and marketing strategies.",
+       "a": "خطأ",
+       "n": 2
+      },
+      {
+       "q": "In the B2C model, the end user is an individual.",
+       "a": "صح",
+       "n": 3
+      },
+      {
+       "q": "The B2C model generates less money and takes less time.",
+       "a": "خطأ",
+       "n": 4
+      },
+      {
+       "q": "The B2B model requires long-term, trusted relationships with other businesses.",
+       "a": "صح",
+       "n": 5
+      },
+      {
+       "q": "The B2B and B2C models use the same marketing strategies.",
+       "a": "خطأ",
+       "n": 6
+      },
+      {
+       "q": "An average meeting lasts from two to three hours.",
+       "a": "صح",
+       "n": 7
+      },
+      {
+       "q": "A start-up means a new business.",
+       "a": "صح",
+       "n": 8
+      },
+      {
+       "q": "25% of new businesses fail in the first year.",
+       "a": "صح",
+       "n": 9
+      },
+      {
+       "q": "One of the failure reasons of a start-up is lack of managerial experience.",
+       "a": "صح",
+       "n": 10
+      },
+      {
+       "q": "Funding means raising a capital for a new business.",
+       "a": "صح",
+       "n": 11
+      },
+      {
+       "q": "Bad management is one of the reasons for a start-up to fail.",
+       "a": "صح",
+       "n": 12
+      },
+      {
+       "q": "Crowd-funding platform is used in Facebook.",
+       "a": "خطأ",
+       "n": 13
+      },
+      {
+       "q": "Crowd-funding is used to receive investments and donations.",
+       "a": "صح",
+       "n": 14
+      },
+      {
+       "q": "The wrong product or service is one of the reasons of failure.",
+       "a": "صح",
+       "n": 15
+      },
+      {
+       "q": "The value of UBER today is $ 62.5 billion.",
+       "a": "صح",
+       "n": 16
+      },
+      {
+       "q": "Mark Zucherberg created Apple.",
+       "a": "خطأ",
+       "n": 17
+      },
+      {
+       "q": "Mark Zucherberg started facebook in the office of his father.",
+       "a": "خطأ",
+       "n": 18
+      },
+      {
+       "q": "Funding is important for new businesses.",
+       "a": "صح",
+       "n": 19
+      },
+      {
+       "q": "Strat-ups have to compete with established companies.",
+       "a": "خطأ",
+       "n": 20
+      },
+      {
+       "q": "A start-up means a well-established business.",
+       "a": "خطأ",
+       "n": 21
+      },
+      {
+       "q": "Bill Gates was born in London.",
+       "a": "خطأ",
+       "n": 22
+      },
+      {
+       "q": "Bill Gates is nor married.",
+       "a": "خطأ",
+       "n": 23
+      },
+      {
+       "q": "Bill Gates is a game developer.",
+       "a": "خطأ",
+       "n": 24
+      },
+      {
+       "q": "CEO means Chief Executive Officer.",
+       "a": "صح",
+       "n": 25
+      },
+      {
+       "q": "Bill Gates cares about health issues.",
+       "a": "خطأ",
+       "n": 26
+      },
+      {
+       "q": "Bill Gates and his wife created a charity.",
+       "a": "صح",
+       "n": 27
+      },
+      {
+       "q": "Bill Gates’s business co-founder is Paul Allen.",
+       "a": "صح",
+       "n": 28
+      },
+      {
+       "q": "GDP means Gross Domestic Product.",
+       "a": "صح",
+       "n": 29
+      },
+      {
+       "q": "Business boom means increase in profits and success.",
+       "a": "صح",
+       "n": 30
+      },
+      {
+       "q": "business bust means decline in profits.",
+       "a": "صح",
+       "n": 31
+      },
+      {
+       "q": "Business boom means low unemployment& rising wages.",
+       "n": 32
+      },
+      {
+       "q": "In business bust, employers need customers to purchase more.",
+       "a": "صح",
+       "n": 33
+      },
+      {
+       "q": "One of the business cycles is bust.",
+       "a": "صح",
+       "n": 34
+      },
+      {
+       "q": "Recessions and contractions in business are sometimes severe.",
+       "a": "صح",
+       "n": 35
+      },
+      {
+       "q": "In recessions. There is less economic activity",
+       "a": "صح",
+       "n": 36
+      },
+      {
+       "q": "(Work-eligible) means individuals fit for work.",
+       "a": "صح",
+       "n": 37
+      },
+      {
+       "q": "Unemployment means individuals who are not hired.",
+       "a": "صح",
+       "n": 38
+      },
+      {
+       "q": "The unemployment rate of 50% seems normal.",
+       "a": "خطأ",
+       "n": 39
+      },
+      {
+       "q": "High unemployment rate means strong solid economy.",
+       "a": "خطأ",
+       "n": 40
+      },
+      {
+       "q": "Some individuals don’t want to work for special reasons.",
+       "a": "صح",
+       "n": 41
+      },
+      {
+       "q": "Soft skills do not provide a competitive edge in a job search",
+       "a": "خطأ",
+       "n": 42
+      },
+      {
+       "q": "Soft skills form a well-rounded person and employee.",
+       "a": "صح",
+       "n": 43
+      },
+      {
+       "q": "Flexibility and organization are mentioned as a common Soft skills",
+       "a": "صح",
+       "n": 44
+      },
+      {
+       "q": "AI systems can analyze large amounts of data",
+       "a": "صح",
+       "n": 45
+      },
+      {
+       "q": "AI-powered tools like Grammarly & Microsoft Editor provide real- time feedback on grammar",
+       "a": "صح",
+       "n": 46
+      },
+      {
+       "q": "Companies sometimes limit their supply to increase demand.",
+       "a": "صح",
+       "n": 47
+      },
+      {
+       "q": "When demand is low because supply is high, the prices will fall",
+       "a": "صح",
+       "n": 48
+      },
+      {
+       "q": "Consumer buzz means many people are excited to buy a certain product.",
+       "a": "صح",
+       "n": 49
+      },
+      {
+       "q": "Return phone calls respond to missed business messages.",
+       "a": "صح",
+       "n": 50
+      },
+      {
+       "q": "Professional business callers should be pushy and rude.",
+       "a": "خطأ",
+       "n": 51
+      },
+      {
+       "q": "Mutual respect is a hallmark of business phone calls.",
+       "a": "صح",
+       "n": 52
+      },
+      {
+       "q": "Return phone calls rarely lead to major business deals.",
+       "a": "خطأ",
+       "n": 53
+      },
+      {
+       "q": "Supply and demand means the force of consumers in relation to the available supply.",
+       "a": "صح",
+       "n": 54
+      },
+      {
+       "q": "Both types of demand(low/ high) create high prices.",
+       "a": "خطأ",
+       "n": 55
+      },
+      {
+       "q": "Prices increase when demand decreases.",
+       "a": "خطأ",
+       "n": 56
+      },
+      {
+       "q": "AI-Driven Speaking and Pronunciation Tools",
+       "a": "صح",
+       "n": 57
+      },
+      {
+       "q": "AI cannot fully replace the nuanced role of human teachers",
+       "a": "صح",
+       "n": 58
+      },
+      {
+       "q": "Intelligent Writing Assistants benefit business students studying English",
+       "a": "صح",
+       "n": 59
+      },
+      {
+       "q": "AI tool category provides bilingual support and vocabulary acquisition",
+       "a": "صح",
+       "n": 60
+      },
+      {
+       "q": "Professional business emails are appreciated by coworkers",
+       "a": "صح",
+       "n": 61
+      },
+      {
+       "q": "Professional general emails are carefully worded and concise messages",
+       "a": "صح",
+       "n": 62
+      },
+      {
+       "q": "The business world is naturally unpredictable",
+       "a": "صح",
+       "n": 63
+      },
+      {
+       "q": "Customer support Should not be professionals & remains calm and courteous",
+       "a": "خطأ",
+       "n": 64
+      },
+      {
+       "q": "Problem solving is a core function of effective customer service.",
+       "a": "صح",
+       "n": 65
+      }
+     ]
+    },
+    {
+     "title": "اختيار من متعدد (32)",
+     "items": [
+      {
+       "q": "A Farmer is a………noun.",
+       "opts": {
+        "a": "common",
+        "b": "proper",
+        "c": "plural",
+        "d": "Metting"
+       },
+       "a": "a",
+       "n": 1
+      },
+      {
+       "q": "Which of these is NOT a definition of pointless?",
+       "opts": {
+        "a": "Aimless",
+        "b": "Irrelevant",
+        "c": "Necessary",
+        "d": "Without reason"
+       },
+       "a": "c",
+       "n": 2
+      },
+      {
+       "q": "……….is a proper noun.",
+       "opts": {
+        "a": "Sunday",
+        "b": "toys",
+        "c": "cars",
+        "d": "cheese"
+       },
+       "a": "a",
+       "n": 3
+      },
+      {
+       "q": "………is a proper noun.",
+       "opts": {
+        "a": "April",
+        "b": "the sea",
+        "c": "great",
+        "d": "computer"
+       },
+       "a": "a",
+       "n": 4
+      },
+      {
+       "q": "………is a common noun.",
+       "opts": {
+        "a": "May",
+        "b": "June",
+        "c": "Ali",
+        "d": "cats"
+       },
+       "a": "d",
+       "n": 5
+      },
+      {
+       "q": "………is a common noun.",
+       "opts": {
+        "a": "The red sea",
+        "b": "The river Nile",
+        "c": "Pacific ocean",
+        "d": "dogs"
+       },
+       "a": "d",
+       "n": 6
+      },
+      {
+       "q": "…………is a proper noun.",
+       "opts": {
+        "a": "Monday",
+        "b": "cheese",
+        "c": "soup",
+        "d": "cars"
+       },
+       "a": "a",
+       "n": 7
+      },
+      {
+       "q": "The plural of foot is….",
+       "opts": {
+        "a": "foots",
+        "b": "feets",
+        "c": "feet",
+        "d": "footes"
+       },
+       "a": "c",
+       "n": 8
+      },
+      {
+       "q": "The plural of mouse is……..",
+       "opts": {
+        "a": "mouth",
+        "b": "mouses",
+        "c": "mice",
+        "d": "mouths"
+       },
+       "a": "c",
+       "n": 9
+      },
+      {
+       "q": "……..is the plural of wife.",
+       "opts": {
+        "a": "wifes",
+        "b": "wifez",
+        "c": "wive",
+        "d": "wives"
+       },
+       "a": "d",
+       "n": 10
+      },
+      {
+       "q": "The plural of toy is………",
+       "opts": {
+        "a": "toyes",
+        "b": "toyz",
+        "c": "toyies",
+        "d": "toys"
+       },
+       "a": "d",
+       "n": 11
+      },
+      {
+       "q": "The masculine of mother is……",
+       "opts": {
+        "a": "Brother",
+        "b": "boy",
+        "c": "father",
+        "d": "car"
+       },
+       "a": "c",
+       "n": 12
+      },
+      {
+       "q": "The feminine of boy is…….",
+       "opts": {
+        "a": "Dog",
+        "b": "computer",
+        "c": "sugar",
+        "d": "girl"
+       },
+       "a": "d",
+       "n": 13
+      },
+      {
+       "q": "The masculine of waitress is……",
+       "opts": {
+        "a": "Waiter",
+        "b": "sister",
+        "c": "brother",
+        "d": "husband"
+       },
+       "a": "a",
+       "n": 14
+      },
+      {
+       "q": "The feminine of steward is…….",
+       "opts": {
+        "a": "Stewardess",
+        "b": "daughter",
+        "c": "sister",
+        "d": "wife"
+       },
+       "a": "a",
+       "n": 15
+      },
+      {
+       "q": "……….is a collective noun.",
+       "opts": {
+        "a": "Toy",
+        "b": "game",
+        "c": "band",
+        "d": "glass"
+       },
+       "a": "c",
+       "n": 16
+      },
+      {
+       "q": "…………….of lions.",
+       "opts": {
+        "a": "A pride",
+        "b": "A flock",
+        "c": "A swarm",
+        "d": "A team"
+       },
+       "a": "a",
+       "n": 17
+      },
+      {
+       "q": "……………….of players.",
+       "opts": {
+        "a": "A team",
+        "b": "A herd",
+        "c": "A set",
+        "d": "A flight"
+       },
+       "a": "a",
+       "n": 18
+      },
+      {
+       "q": "………………….of stairs.",
+       "opts": {
+        "a": "A flight",
+        "b": "A herd",
+        "c": "A pride",
+        "d": "A pod"
+       },
+       "a": "a",
+       "n": 19
+      },
+      {
+       "q": "A flock of……………..",
+       "opts": {
+        "a": "lions",
+        "b": "birds",
+        "c": "ships",
+        "d": "stamps"
+       },
+       "a": "b",
+       "n": 20
+      },
+      {
+       "q": "A swarm of……………………..",
+       "opts": {
+        "a": "bees",
+        "b": "lions",
+        "c": "cattle",
+        "d": "whales"
+       },
+       "a": "a",
+       "n": 21
+      },
+      {
+       "q": "A pod of…………………………..",
+       "opts": {
+        "a": "Whales",
+        "b": "camels",
+        "c": "lions",
+        "d": "stamps"
+       },
+       "a": "a",
+       "n": 22
+      },
+      {
+       "q": "I saw………………….at the beach.",
+       "opts": {
+        "a": "She",
+        "b": "he",
+        "c": "my",
+        "d": "her"
+       },
+       "a": "d",
+       "n": 23
+      },
+      {
+       "q": "……………………gave me her book.",
+       "opts": {
+        "a": "Her",
+        "b": "them",
+        "c": "we",
+        "d": "she"
+       },
+       "a": "d",
+       "n": 24
+      },
+      {
+       "q": "She cut her hair by……………….",
+       "opts": {
+        "a": "Herself",
+        "b": "myself",
+        "c": "they",
+        "d": "my"
+       },
+       "a": "a",
+       "n": 25
+      },
+      {
+       "q": "…………………..is an interrogative pronoun.",
+       "opts": {
+        "a": "Who",
+        "b": "my",
+        "c": "herself",
+        "d": "demonstrative"
+       },
+       "a": "a",
+       "n": 26
+      },
+      {
+       "q": "…………………is a demonstrative pronoun.",
+       "opts": {
+        "a": "My",
+        "b": "him",
+        "c": "their",
+        "d": "this"
+       },
+       "a": "d",
+       "n": 27
+      },
+      {
+       "q": "…………………is an adjective.",
+       "opts": {
+        "a": "very",
+        "b": "boy",
+        "c": "nice",
+        "d": "building"
+       },
+       "a": "c",
+       "n": 28
+      },
+      {
+       "q": "…………………is not an adjective.",
+       "opts": {
+        "a": "Mona",
+        "b": "beautiful",
+        "c": "nice",
+        "d": "big"
+       },
+       "a": "a",
+       "n": 29
+      },
+      {
+       "q": "……………………. you jump over the barrier?",
+       "opts": {
+        "a": "May",
+        "b": "could",
+        "c": "might",
+        "d": "Can"
+       },
+       "a": "d",
+       "n": 30
+      },
+      {
+       "q": "We ran as fast as we ……….",
+       "opts": {
+        "a": "May",
+        "b": "Could",
+        "c": "might",
+        "d": "Can"
+       },
+       "a": "b",
+       "n": 31
+      },
+      {
+       "q": "The man is shouting. He may need help.",
+       "opts": {
+        "a": "May",
+        "b": "Could",
+        "c": "might",
+        "d": "Can"
+       },
+       "a": "a",
+       "n": 32
+      }
+     ]
+    },
+    {
+     "title": "أسئلة مقالية (4)",
+     "items": [
+      {
+       "q": "Which comes first demand or competition? Explain",
+       "a": "Demand comes before competition; if demand is relatively low because a supply is high, prices will fall and some degree of competition will occur."
+      },
+      {
+       "q": "Define: B2B – B2C - Soft Skills - Start up - Inflation - Business cycle",
+       "a": "No answer printed on the slides."
+      },
+      {
+       "q": "What is the meaning of supply and demand? or what are they refer to?",
+       "a": "No answer printed on the slides."
+      },
+      {
+       "q": "What is the difference between a boom and a bust?",
+       "a": "No answer printed on the slides."
+      }
+     ]
+    },
+    {
+     "title": "أكمل الفراغ (9)",
+     "items": [
+      {
+       "q": "B2B is …………….",
+       "a": "Business to Business"
+      },
+      {
+       "q": "B2C is ……………",
+       "a": "Business to Customer"
+      },
+      {
+       "q": "What do B2B and B2C have in common?",
+       "a": "They both involve a company selling products or services"
+      },
+      {
+       "q": "Bill Gates was born in…………",
+       "a": "Washington"
+      },
+      {
+       "q": "What is the tone of an efficient return business phone call?",
+       "a": "Respectful, attentive, and focused"
+      },
+      {
+       "q": "Steve Jobs started Apple in his ……………………",
+       "a": "father’s garage"
+      },
+      {
+       "q": "Mark Zuckerberg created Facebook from his Harvard …………………",
+       "a": "dormitory"
+      },
+      {
+       "q": "returned phone calls should be made ……………possible",
+       "a": "as soon as"
+      },
+      {
+       "q": "Companies sometimes limit their supplies to……………….",
+       "a": "Increase prices."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

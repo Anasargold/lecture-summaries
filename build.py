@@ -12,12 +12,32 @@ BI_CSS="""
 article.full .bi{margin:0 0 15px}
 article.full p.en{direction:ltr;text-align:left;unicode-bidi:isolate;color:#d9defa;font-size:15.5px;margin:0 0 4px;line-height:1.95}
 article.full p.ar{color:var(--mut);font-size:14.5px;margin:0;line-height:2}
+article.finb h2.gh{margin-top:18px}
+ul.finl{padding-inline-start:22px;margin:6px 0 0}
+ul.finl li{margin:0 0 13px;font-size:14.5px;color:#cfd6f7;line-height:1.9}
+ul.finl .fq{display:block;color:#d9defa}
+ul.finl .fopts{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
+ul.finl .fopts .fo{display:block}
+ul.finl .fopts .fo b{color:var(--acc)}
+ul.finl .fans{display:block;margin-top:4px;font-size:13.5px;color:#4ade80}
+ul.finl .fans b{color:#4ade80}
+p.finp{font-size:14.5px;color:#d9defa;margin:8px 0;line-height:1.95}
 article.full ol.bi{direction:ltr;padding-inline-start:26px;margin:8px 0 0}
 article.full ol.bi li{margin:0 0 13px;font-size:14.5px}
 article.full ol.bi li .en{color:#d9defa;font-size:15px;line-height:1.85}
 article.full ol.bi li .ar{display:block;direction:rtl;text-align:right;color:var(--mut);font-size:14px;margin-top:3px}
 .ov p.en{direction:ltr;text-align:left;unicode-bidi:isolate;margin:6px 0 4px}
 .ov p.ar{color:var(--mut);font-size:14px;margin:0 0 4px}
+article.finb h2.gh{margin-top:18px}
+ul.finl{padding-inline-start:22px;margin:6px 0 0}
+ul.finl li{margin:0 0 14px;font-size:14.5px;color:#cfd6f7;line-height:1.9}
+ul.finl .fq{display:block;color:#d9defa}
+ul.finl .fopts{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
+ul.finl .fopts .fo{display:block}
+ul.finl .fopts .fo b{color:var(--acc)}
+ul.finl .fans{display:block;margin-top:4px;font-size:13.5px;color:#4ade80}
+ul.finl .fans b{color:#4ade80}
+p.finp{font-size:14.5px;color:#d9defa;margin:8px 0;line-height:1.95}
 """
 subjects=[
  ("business","مبادئ إدارة الأعمال","📊",9),
@@ -75,6 +95,16 @@ h1{font-size:30px;line-height:1.35;margin:12px 0 6px;font-weight:800}
 .shl{margin:0;padding-inline-start:20px}.shl li{margin:7px 0;line-height:1.8}
 .shl li .ans{display:block;margin-top:5px;padding:7px 10px;border-radius:10px;background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.28);color:var(--ink);font-size:13.5px;line-height:1.75}
 .shl li .ans b{color:#4ade80;font-weight:800}
+article.finb h2.gh{margin-top:18px}
+ul.finl{padding-inline-start:22px;margin:6px 0 0}
+ul.finl li{margin:0 0 14px;font-size:14.5px;color:#cfd6f7;line-height:1.9}
+ul.finl .fq{display:block;color:#d9defa}
+ul.finl .fopts{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
+ul.finl .fopts .fo{display:block}
+ul.finl .fopts .fo b{color:var(--acc)}
+ul.finl .fans{display:block;margin-top:4px;font-size:13.5px;color:#4ade80}
+ul.finl .fans b{color:#4ade80}
+p.finp{font-size:14.5px;color:#d9defa;margin:8px 0;line-height:1.95}
 article.full .fh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 article.full .fh h3{font-size:17px;margin:0}
 .askbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
@@ -336,6 +366,45 @@ for f in glob.glob("content*.json"):
             mblock+='<p class="shn"><b>تمارين محلولة</b></p><ul class="shl">'+"".join(f"<li>{H(_p2(x))}</li>" for x in MT["worked"])+"</ul>"
     else:
         mblock='<article class="full"><p class="noful">المادة دي مفيهاش فيديو مراجعة ميدتيرم على المنصة.</p></article>'
+    FIN=None
+    _finf=f"final_{c['id']}.json"
+    if os.path.exists(_finf):
+        FIN=json.load(open(_finf,encoding='utf-8'))
+    def _fopts(it):
+        o=it.get("opts") or {}
+        if not o: return ""
+        parts=[]
+        for k in ["أ","ب","ج","د"]:
+            if o.get(k):
+                parts.append(f'<span class="fo"><b>{k})</b> {H(o[k])}</span>')
+        return '<span class="fopts">'+"".join(parts)+'</span>'
+    def _fans(it):
+        a=it.get("a")
+        if not a: return ""
+        o=it.get("opts") or {}
+        if len(str(a))==1 and a in o:
+            return f'<span class="fans"><b>الإجابة:</b> {H(a)}) {H(o[a])}</span>'
+        return f'<span class="fans"><b>الإجابة:</b> {H(a)}</span>'
+    fblock2=""
+    if FIN:
+        for bank in FIN.get("banks") or []:
+            fblock2+=f'<article class="full finb"><div class="fh"><div><span class="k">مراجعة الفاينل</span><h3>{H(bank["title"])}</h3></div></div>'
+            if bank.get("sub"): fblock2+=f'<p class="shn">{H(bank["sub"])}</p>'
+            if bank.get("note"): fblock2+=f'<p class="noful">{H(bank["note"])}</p>'
+            for g in bank.get("groups") or []:
+                fblock2+=f'<h2 class="gh">{H(g["title"])}</h2>'
+                if g.get("text"):
+                    fblock2+="".join(f'<p class="finp">{H(x)}</p>' for x in g["text"])
+                    continue
+                fblock2+='<ul class="finl">'
+                for it in g.get("items") or []:
+                    if not it.get("q"): continue
+                    fblock2+=f'<li><span class="fq">{H(it["q"])}</span>{_fopts(it)}{_fans(it)}</li>'
+                fblock2+='</ul>'
+            fblock2+='</article>'
+        ffin=f'<div id="mfin" style="display:none">{fblock2}</div>'
+    else:
+        ffin='<div id="mfin" style="display:none"><article class="full"><p class="noful">مفيش أسئلة فاينل للمادة دي لسه.</p></article></div>'
     qopts="".join(f'<option value="{i+1}">{H(l["n"])} — {H(l["t"])}</option>' for i,l in enumerate(c["lectures"]))
     ovbox=(f'<div class="ov"><h2>ملخص المادة</h2><p class="en" dir="ltr" lang="en">{Hn(c["overview_en"])}</p><p class="ar">{Hn(c["overview"])}</p></div>'
       if c.get("overview_en") else
@@ -347,6 +416,7 @@ for f in glob.glob("content*.json"):
       '<button class="mode" data-m="full" onclick="setMode(\'full\')">المحاضرة الكاملة</button>'
       '<button class="mode" data-m="sh" onclick="setMode(\'sh\')">الشيتات</button>'
       '<button class="mode" data-m="mid" onclick="setMode(\'mid\')">مراجعة ميدتيرم</button>'
+      '<button class="mode" data-m="fin" onclick="setMode(\'fin\')">مراجعة الفاينل</button>'
       '<button class="mode" data-m="quiz" onclick="setMode(\'quiz\')">كويز</button></div>'
       '<div class="prog"><div class="progbar"><i id="pgb"></i></div><span class="progtxt" id="pgt">٠ من ٠ خلصت</span></div>'
       f'<div id="msum"><nav class="chips">{chips}</nav>{lec}</div>'
@@ -354,6 +424,7 @@ for f in glob.glob("content*.json"):
       f'<div id="msh" style="display:none">{sblock}</div>'
       f'<div id="psheets" style="display:none">{pblock}</div>'
       f'<div id="mmid" style="display:none">{mblock}</div>'
+      f'{ffin}'
       '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار محاضرة معينة، أو سيبها «كل المحاضرات».</p>'
       '<div class="qsel"><select id="qlec" onchange="quizStart()"><option value="all">كل المحاضرات</option>'+qopts+'</select></div>'
       '<p class="shn" id="qcnt" style="margin:6px 0 0"></p>'
