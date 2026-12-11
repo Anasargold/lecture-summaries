@@ -399,7 +399,8 @@ for f in glob.glob("content*.json"):
                 fblock2+='<ul class="finl">'
                 for it in g.get("items") or []:
                     if not it.get("q"): continue
-                    fblock2+=f'<li><span class="fq">{H(it["q"])}</span>{_fopts(it)}{_fans(it)}</li>'
+                    _nt=f'<span class="fnote" style="display:block;font-size:12px;color:#64748b;margin:3px 0 0">{H(it["note"])}</span>' if it.get("note") else ''
+                    fblock2+=f'<li><span class="fq">{H(it["q"])}</span>{_fopts(it)}{_fans(it)}{_nt}</li>'
                 fblock2+='</ul>'
             fblock2+='</article>'
         ffin=f'<div id="mfin" style="display:none">{fblock2}</div>'
