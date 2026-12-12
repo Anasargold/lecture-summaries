@@ -19,7 +19,7 @@
    try{history.replaceState(null,'','#'+hash);}catch(e){}
    window.scrollTo(0,0);
  }
- window.setMode=function(m){pick(m,(m==='full'||m==='sh'||m==='mid'||m==='quiz')?m:'sum');};
+ window.setMode=function(m){pick(m,(m==='full'||m==='sh'||m==='mid'||m==='fin'||m==='quiz')?m:'sum');};
  function fromHash(){
    var h=location.hash||'';var mm;
    if((mm=h.match(/^#full(\d*)$/))){paint('full');if(mm[1]){var id='f'+mm[1];requestAnimationFrame(function(){requestAnimationFrame(function(){jump(id);});});}return;}
