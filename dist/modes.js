@@ -1,5 +1,5 @@
 (function(){
- var panes={sum:document.getElementById('msum'),full:document.getElementById('mfull'),sh:document.getElementById('msh'),mid:document.getElementById('mmid'),quiz:document.getElementById('mquiz')};
+ var panes={sum:document.getElementById('msum'),full:document.getElementById('mfull'),sh:document.getElementById('msh'),mid:document.getElementById('mmid'),fin:document.getElementById('mfin'),quiz:document.getElementById('mquiz')};
  if(!panes.sum)return;
  function paint(m){
    for(var k in panes){if(panes[k])panes[k].style.display=(k===m)?'':'none';}
@@ -27,6 +27,7 @@
    if((mm=h.match(/^#f(\d+)$/))){paint('full');var a='f'+mm[1];requestAnimationFrame(function(){requestAnimationFrame(function(){jump(a);});});return;}
    if((mm=h.match(/^#s(\d+)$/))){paint('sh');var b='s'+mm[1];requestAnimationFrame(function(){requestAnimationFrame(function(){jump(b);});});return;}
    if(h.indexOf('#mid')===0){paint('mid');return;}
+   if(h.indexOf('#fin')===0){paint('fin');return;}
    if((mm=h.match(/^#l(\d+)$/))){paint('sum');var lid='l'+mm[1];requestAnimationFrame(function(){requestAnimationFrame(function(){var le=document.getElementById(lid);if(le)le.setAttribute('open','');jump(lid);});});return;}
    if(h.indexOf('#quiz')===0){paint('quiz');return;}
   if(h.indexOf('#sum')===0){paint('sum');return;}
