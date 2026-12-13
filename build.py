@@ -432,7 +432,7 @@ for f in glob.glob("content*.json"):
       '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار المحاضرة، ومستوى الصعوبة، وعدد الأسئلة.</p>'
       '<div class="qsel"><select id="qlec" onchange="quizStart()"><option value="all">كل المحاضرات</option>'+qopts+'</select></div>'
       '<div class="qsel"><select id="qdiff" onchange="quizStart()"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="med">متوسط</option><option value="hard">صعب</option></select>'
-      '<div class="qsel qnumrow"><span class="qlab">عدد الأسئلة</span><input id="qnum" type="number" min="5" max="30" step="1" value="10" inputmode="numeric" onchange="quizStart()"></div>'
+      '</div><div class="qsel qnumrow"><span class="qlab">عدد الأسئلة</span><input id="qnum" type="number" min="5" max="30" step="1" value="10" inputmode="numeric" onchange="quizStart()"></div>'
       '<p class="shn" id="qcnt" style="margin:6px 0 0"></p>'
       '<button class="qbtn" onclick="quizStart()">ابدأ الكويز</button><div id="qarea"></div></div></div></div>'
       '<script src="modes.js"></script><script>window.SUBJ='+json.dumps(c["id"])+';window.SUBJ_TITLE='+json.dumps(c["title"])+';</script><script src="quiz-data.js"></script><script src="quizgen-data.js"></script><script src="quiztag-data.js"></script><script src="feat.js"></script>')
