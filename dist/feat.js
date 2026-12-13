@@ -101,6 +101,8 @@
     var sel=document.getElementById('qlec'), want=sel?sel.value:'all';
     var dsel=document.getElementById('qdiff'), diff=dsel?dsel.value:'all';
     var nsel=document.getElementById('qnum'), wantN=nsel?(parseInt(nsel.value,10)||10):10;
+    if(wantN<5)wantN=5; if(wantN>30)wantN=30;
+    if(nsel&&String(wantN)!==String(nsel.value))nsel.value=wantN;
     var note=document.getElementById('qcnt');
     var all=allPool();
     var raw=(want==='all')?all:all.filter(function(x){return String(x.l)===String(want);});

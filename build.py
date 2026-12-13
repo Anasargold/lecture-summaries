@@ -140,7 +140,10 @@ a.fl:active{transform:scale(.98)}
 .q .qt{display:block;font-size:15px;margin-bottom:8px;color:var(--ink)}
 .q .qlec{display:block;font-size:12px;color:var(--mut);margin:-4px 0 8px}
 .qsel{margin:10px 0 4px}
-.qsel select{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.qsel select,.qsel input{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.qsel.qnumrow{display:flex;align-items:center;gap:10px}
+.qsel.qnumrow .qlab{font-size:14px;opacity:.8;white-space:nowrap}
+.qsel.qnumrow input{flex:1;text-align:center}
 .q label{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:12px;margin:6px 0;font-size:14.5px;cursor:pointer;background:var(--card2);color:var(--ink)}
 .q label.ok{border-color:#22c55e;background:rgba(34,197,94,.16)}
 .q label.no{border-color:#ef4444;background:rgba(239,68,68,.16)}
@@ -429,7 +432,7 @@ for f in glob.glob("content*.json"):
       '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار المحاضرة، ومستوى الصعوبة، وعدد الأسئلة.</p>'
       '<div class="qsel"><select id="qlec" onchange="quizStart()"><option value="all">كل المحاضرات</option>'+qopts+'</select></div>'
       '<div class="qsel"><select id="qdiff" onchange="quizStart()"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="med">متوسط</option><option value="hard">صعب</option></select>'
-      '<select id="qnum" onchange="quizStart()"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option><option value="20">٢٠ سؤال</option><option value="25">٢٥ سؤال</option><option value="30">٣٠ سؤال</option></select></div>'
+      '<div class="qsel qnumrow"><span class="qlab">عدد الأسئلة</span><input id="qnum" type="number" min="5" max="30" step="1" value="10" inputmode="numeric" onchange="quizStart()"></div>'
       '<p class="shn" id="qcnt" style="margin:6px 0 0"></p>'
       '<button class="qbtn" onclick="quizStart()">ابدأ الكويز</button><div id="qarea"></div></div></div></div>'
       '<script src="modes.js"></script><script>window.SUBJ='+json.dumps(c["id"])+';window.SUBJ_TITLE='+json.dumps(c["title"])+';</script><script src="quiz-data.js"></script><script src="quizgen-data.js"></script><script src="quiztag-data.js"></script><script src="feat.js"></script>')
