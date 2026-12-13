@@ -543,12 +543,12 @@ _qc=""
 for sid,name,ic,cnt in subjects:
     _n=len(_Q.get(sid) or [])+len(_QG.get(sid) or [])
     if _n:
-        _qc+=f'<a class="sub" href="{sid}.html#quiz"><div class="ic">كويز</div><div><b>{H(name)}</b><small>{_n} سؤال متاح · ١٠ أسئلة في كل كويز</small></div><span class="go">‹</span></a>'
+        _qc+=f'<a class="sub" href="{sid}.html#quiz"><div class="ic">كويز</div><div><b>{H(name)}</b><small>{_n} سؤال متاح · اختار من ٥ لـ ٣٠ سؤال</small></div><span class="go">‹</span></a>'
     else:
         _qc+=f'<div class="sub soon"><div class="ic">كويز</div><div><b>{H(name)}</b><small>مفيش أسئلة كفاية للمادة دي</small></div><span class="go">مش متاح</span></div>'
 quizzesbody=('<div class="wrap"><a class="back" href="index.html">› كل المواد</a>'
  '<header class="top" style="padding-top:10px"><span class="badge">الكويزات</span><h1>الكويزات</h1>'
- '<p class="lead">اختار المادة، هتاخد ١٠ أسئلة عشوائية من بنك أسئلة الميدتيرم، والنتيجة تطلعلك في الآخر، وأي سؤال تغلط فيه بيتسجل في «أخطائي».</p></header>'
+ '<p class="lead">اختار المادة، وحدد عدد الأسئلة من ٥ لـ ٣٠ ومستوى الصعوبة، والأسئلة بتتسحب عشوائية من بنك أسئلة الميدتيرم. لو المستوى اللي اخترته مش فيه أسئلة كفاية، الكويز هيقولك المتاح بدل ما يكرر. والنتيجة تطلعلك في الآخر، وأي سؤال تغلط فيه بيتسجل في «أخطائي».</p></header>'
  '<main class="grid">'+_qc+'</main>'
  '<div class="ov"><h2>أخطائي</h2><p>كل سؤال غلطت فيه بيتجمع في صفحة واحدة تراجعه وتشيل منه اللي خلصت منه.</p><a class="fl" href="mistakes.html">افتح صفحة أخطائي</a></div></div>')
 open("quizzes.html","w").write(page("الكويزات",quizzesbody))
