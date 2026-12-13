@@ -1,0 +1,46 @@
+import hashlib, json, os, sys, time, urllib.request
+
+TOKEN = open('/home/sandbox/.vault/vercel-api-token-b83a29/password').read().strip()
+PROJ = 'prj_CJSQVBJ1PqeI79kSWFOkRQ8e4Qrv'
+SRC = '/tmp/repo'
+FILES = ['index.html', 'ask.html', 'business.html', 'economics.html', 'english.html',
+         'law.html', 'accounting.html', 'quizzes.html', 'notes.html', 'mistakes.html',
+         'ask.js', 'feat.js', 'mistakes.js', 'modes.js', 'notes.js', 'notes-data.js',
+         'quiz-data.js', 'quizgen-data.js', 'quiztag-data.js', 'search-data.js']
+
+
+def req(url, data=None, method=None, headers=None):
+    h = {'Authorization': 'Bearer ' + TOKEN}
+    if headers:
+        h.update(headers)
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    with urllib.request.urlopen(r) as resp:
+        body = resp.read()
+        return resp.status, body
+
+
+shas = {}
+for f in FILES:
+    p = os.path.join(SRC, f)
+    b = open(p, 'rb').read()
+    d = hashlib.sha1(b).hexdigest()
+    shas[f] = (d, len(b))
+    try:
+        st, out = req('https://api.vercel.com/v2/files', data=b, method='POST',
+                      headers={'x-vercel-digest': d, 'Content-Type': 'application/octet-stream'})
+        print('upload', f, st, len(b))
+    except urllib.error.HTTPError as e:
+        print('upload-fail', f, e.code, e.read()[:200])
+
+files = []
+for f in FILES:
+    d, size = shas[f]
+    files.append({'file': f, 'sha': d, 'size': size})
+    files.append({'file': 'src/' + f, 'sha': d, 'size': size})
+
+payload = json.dumps({'name': 'zakerha', 'project': PROJ, 'target': 'production', 'files': files}).encode()
+st, out = req('https://api.vercel.com/v13/deployments?forceNew=1', data=payload, method='POST',
+              headers={'Content-Type': 'application/json'})
+d = json.loads(out)
+print('deploy', st, d.get('id'), d.get('url'), d.get('readyState') or d.get('status'))
+open('/tmp/dpl.json','wb').write(out)

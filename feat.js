@@ -110,11 +110,22 @@
       return;
     }
     var idx=shuf(pickPool.map(function(_,i){return i;})).slice(0,cap);
+    var meta=/أسئلة|اسئلة|كويز|الشيت|شيت|امتحان|المحاضرة القادمة|سلايد/;
     var allAns=[], aSeen={};
-    for(var q=0;q<all.length;q++){var na=norm(all[q].a);if(!na||aSeen[na])continue;aSeen[na]=1;allAns.push(all[q].a);}
+    for(var q=0;q<all.length;q++){
+      var na=norm(all[q].a); if(!na||aSeen[na])continue;
+      if(meta.test(na))continue;
+      aSeen[na]=1; allAns.push(all[q].a);
+    }
     CUR=idx.map(function(k){
       var item=pickPool[k], opts=[item.a];
-      var bag=shuf(allAns.filter(function(a){return norm(a)!==norm(item.a);}));
+      var same=[], other=[];
+      for(var c=0;c<allAns.length;c++){
+        var ca=allAns[c]; if(norm(ca)===norm(item.a))continue;
+        if(item.l&&all.some(function(x){return norm(x.a)===norm(ca)&&String(x.l)===String(item.l);}))same.push(ca);
+        else other.push(ca);
+      }
+      var bag=shuf(same).concat(shuf(other));
       for(var b=0;b<bag.length&&opts.length<4;b++){
         var dup=false;
         for(var o=0;o<opts.length;o++){if(cut(opts[o],160)===cut(bag[b],160))dup=true;}
