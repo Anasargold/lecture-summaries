@@ -78,6 +78,23 @@
     return 'med';
   }
   var LNAME={easy:'سهل',med:'متوسط',hard:'صعب'};
+  function tw(t){
+    var o={}, ws=norm(t).toLowerCase().split(/[^\w\u0600-\u06FF]+/), n=0;
+    for(var i=0;i<ws.length;i++){
+      var w=ws[i]; if(!w)continue;
+      if(!/^[a-z0-9]+$/.test(w)&&w.length<4)continue;
+      if(w.indexOf('ال')===0&&w.length>5)w=w.slice(2);
+      if(!o[w]){o[w]=1;n++;}
+    }
+    return {o:o,n:n};
+  }
+  function sim(a,b){
+    var A=tw(a), B=tw(b);
+    if(!A.n||!B.n)return 0;
+    var inter=0;
+    for(var k in A.o){if(B.o[k])inter++;}
+    return inter/Math.min(A.n,B.n);
+  }
   window.quizStart=function(){
     var area=document.getElementById('qarea');
     if(!area)return;
@@ -87,9 +104,13 @@
     var note=document.getElementById('qcnt');
     var all=allPool();
     var raw=(want==='all')?all:all.filter(function(x){return String(x.l)===String(want);});
+    var junk=/مدة الفيديو|فيديو المحاضرة|الفيديو|المنصة|الشيت|شيت|الكويز|كويز|الامتحان|امتحان|المحاضرة القادمة|سلايد|باوربوينت/;
     var seen={}, pool=[];
     for(var z=0;z<raw.length;z++){
-      var kk=norm(raw[z].a); if(!kk||seen[kk])continue; seen[kk]=1;
+      var qq=norm(raw[z].q), kk=norm(raw[z].a);
+      if(!kk||seen[kk])continue;
+      if(junk.test(qq))continue;
+      seen[kk]=1;
       var it={q:raw[z].q,a:raw[z].a,l:raw[z].l||0}; it.lv=level(it); pool.push(it);
     }
     if(!pool.length){
@@ -126,6 +147,7 @@
         else other.push(ca);
       }
       var bag=shuf(same).concat(shuf(other));
+      bag=bag.filter(function(c){return sim(c,item.a)<0.5;});
       for(var b=0;b<bag.length&&opts.length<4;b++){
         var dup=false;
         for(var o=0;o<opts.length;o++){if(cut(opts[o],160)===cut(bag[b],160))dup=true;}
