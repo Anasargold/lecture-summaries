@@ -1,6 +1,9 @@
 (function(){
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
   function key(){return 'done_'+(window.SUBJ||'');}
+  function rkey(){return 'recent_'+(window.SUBJ||'');}
+  function readRecent(){try{return JSON.parse(localStorage.getItem(rkey())||'[]');}catch(e){return [];}}
+  function writeRecent(a){try{localStorage.setItem(rkey(),JSON.stringify(a.slice(-160)));}catch(e){}}
   function readDone(){try{var v=JSON.parse(localStorage.getItem(key())||'[]');return v.map(Number);}catch(e){return [];}}
   function paint(){
     var cbs=document.querySelectorAll('.dk'), done=0;
@@ -107,12 +110,12 @@
     var all=allPool();
     var raw=(want==='all')?all:all.filter(function(x){return String(x.l)===String(want);});
     var junk=/مدة الفيديو|فيديو المحاضرة|الفيديو|المنصة|الشيت|شيت|الكويز|كويز|الامتحان|امتحان|المحاضرة القادمة|سلايد|باوربوينت/;
-    var seen={}, pool=[];
+    var seen={}, seenQ={}, pool=[];
     for(var z=0;z<raw.length;z++){
       var qq=norm(raw[z].q), kk=norm(raw[z].a);
-      if(!kk||seen[kk])continue;
+      if(!kk||seen[kk]||seenQ[qq])continue;
       if(junk.test(qq))continue;
-      seen[kk]=1;
+      seen[kk]=1; seenQ[qq]=1;
       var it={q:raw[z].q,a:raw[z].a,l:raw[z].l||0}; it.lv=level(it); pool.push(it);
     }
     if(!pool.length){
@@ -132,7 +135,15 @@
       area.innerHTML='<p class="shn">مفيش أسئلة على المستوى ده في الاختيار الحالي. جرّب مستوى تاني، أو سيبها «كل المستويات».</p>';
       return;
     }
-    var idx=shuf(pickPool.map(function(_,i){return i;})).slice(0,cap);
+    var recent=readRecent(), recAt={};
+    for(var rr=0;rr<recent.length;rr++)recAt[recent[rr]]=rr;
+    var freshIdx=[], oldIdx=[];
+    for(var pi=0;pi<pickPool.length;pi++){
+      if(recAt[norm(pickPool[pi].q)]===undefined)freshIdx.push(pi); else oldIdx.push(pi);
+    }
+    oldIdx.sort(function(a,b){return recAt[norm(pickPool[a].q)]-recAt[norm(pickPool[b].q)];});
+    var idx=shuf(freshIdx).concat(oldIdx).slice(0,cap);
+    window.__freshCount=Math.min(freshIdx.length,cap);
     var meta=/أسئلة|اسئلة|كويز|الشيت|شيت|امتحان|المحاضرة القادمة|سلايد/;
     var allAns=[], aSeen={};
     for(var q=0;q<all.length;q++){
@@ -160,6 +171,7 @@
       opts=shuf(opts);
       return {q:item.q,a:item.a,opts:opts,l:item.l||0,lv:item.lv};
     });
+    try{var rk=CUR.map(function(x){return norm(x.q);});writeRecent(readRecent().concat(rk));}catch(e){}
     var html='';
     for(var i=0;i<CUR.length;i++){
       html+='<div class="q" id="qq'+i+'"><span class="qt">'+(i+1)+'. '+esc(CUR[i].q)+'</span>';

@@ -148,5 +148,175 @@
 "l": 8,
 "q": "What grammar topic is covered with returning a phone call?",
 "a": "the past simple."
+},
+{
+"l": 1,
+"q": "What does B2B mean?",
+"a": "business to business: trade between companies, not between a company and the public."
+},
+{
+"l": 1,
+"q": "What does B2C mean?",
+"a": "business to consumer: a company sells goods or services to the individual who will use them."
+},
+{
+"l": 1,
+"q": "Which model needs long, trusted relationships with the market?",
+"a": "B2B, which also needs clear marketing and advertising policies to bring buyers back."
+},
+{
+"l": 1,
+"q": "What is a brand?",
+"a": "the name and identity that gives a product distinct qualities separating it from other brands."
+},
+{
+"l": 1,
+"q": "What are the four Ps of the marketing mix?",
+"a": "Product, Price, Place and Promotion."
+},
+{
+"l": 1,
+"q": "A farmer selling his whole strawberry crop to one distributor is which model?",
+"a": "B2B."
+},
+{
+"l": 1,
+"q": "The same farmer selling baskets of strawberries to individuals from a kiosk is which model?",
+"a": "B2C, which brings more money per basket but takes much more time."
+},
+{
+"l": 2,
+"q": "By how much does time spent in meetings grow each year since 2000?",
+"a": "by about 10% every year."
+},
+{
+"l": 2,
+"q": "How many meetings does an average person attend a week?",
+"a": "about 10 meetings."
+},
+{
+"l": 2,
+"q": "How much productivity is lost each year in the US to unnecessary meetings?",
+"a": "about 400 billion dollars."
+},
+{
+"l": 2,
+"q": "What should be sent to people before a meeting?",
+"a": "an agenda."
+},
+{
+"l": 2,
+"q": "What should a meeting end with?",
+"a": "practical action points for the work to be done afterwards."
+},
+{
+"l": 2,
+"q": "What is one tip that solves some meeting problems without a meeting?",
+"a": "keep all meetings on one day of the week."
+},
+{
+"l": 3,
+"q": "Where did Mark Zuckerberg start Facebook?",
+"a": "in his dorm room at Harvard."
+},
+{
+"l": 3,
+"q": "Where did Steve Jobs start Apple?",
+"a": "in his father's garage."
+},
+{
+"l": 3,
+"q": "What is crowdfunding?",
+"a": "the public funds the idea on a platform such as Kickstarter."
+},
+{
+"l": 3,
+"q": "What share of startups fail within five years?",
+"a": "about 50%."
+},
+{
+"l": 3,
+"q": "What share of startups fail in the first year?",
+"a": "about 25%."
+},
+{
+"l": 3,
+"q": "What is the most common reason startups fail?",
+"a": "they offer a product or service that nobody wants."
+},
+{
+"l": 3,
+"q": "When and by whom was Microsoft founded?",
+"a": "in 1975 by Bill Gates and his childhood friend Paul Allen."
+},
+{
+"l": 3,
+"q": "When did Uber start, and how big is it now?",
+"a": "Uber started in 2009 and now makes 62.5 billion dollars in profits."
+},
+{
+"l": 4,
+"q": "What does a strong economy look like?",
+"a": "low unemployment, low inflation, high wages, and most businesses booming."
+},
+{
+"l": 4,
+"q": "What does full employment mean?",
+"a": "unemployment is very low: almost everyone who wants and is able to work has a job."
+},
+{
+"l": 4,
+"q": "How is a recession different from an ordinary contraction?",
+"a": "a recession is a deep downturn where wages fall, the economy stalls and GDP drops, which is worse than a mild contraction."
+},
+{
+"l": 5,
+"q": "What happens to price when demand is high and supply is limited?",
+"a": "the price rises, because there is little competition and customers pay more."
+},
+{
+"l": 5,
+"q": "What is deflation?",
+"a": "the opposite of inflation: less money circulates, so each unit is worth more and the same money buys more."
+},
+{
+"l": 7,
+"q": "Why do central banks print more money?",
+"a": "because population grows, and too little money circulating causes panic and deflation."
+},
+{
+"l": 7,
+"q": "Which comes first, demand or competition?",
+"a": "demand comes first, and competition comes later with supply."
+},
+{
+"l": 8,
+"q": "Why do busy professionals still return calls?",
+"a": "because they must respond to colleagues in their field about a matter of professional importance."
+},
+{
+"l": 8,
+"q": "What is the simple past used for?",
+"a": "something that happened in the past or a story; regular verbs add -ed and irregular verbs change form."
+},
+{
+"l": 9,
+"q": "What makes a business email professional?",
+"a": "it is specific and clear so the reader absorbs the information, and it answers the questions in the earlier email."
+},
+{
+"l": 9,
+"q": "What does 'could' express?",
+"a": "the past of can, and also polite requests."
+},
+{
+"l": 9,
+"q": "What do 'may' and 'might' express?",
+"a": "possibility and permission."
+},
+{
+"l": 9,
+"q": "Which tense do scheduled appointments use?",
+"a": "the present simple."
 }
 ]
