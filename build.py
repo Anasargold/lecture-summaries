@@ -426,8 +426,10 @@ for f in glob.glob("content*.json"):
       f'<div id="psheets" style="display:none">{pblock}</div>'
       f'<div id="mmid" style="display:none">{mblock}</div>'
       f'{ffin}'
-      '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار محاضرة معينة، أو سيبها «كل المحاضرات».</p>'
+      '<div id="mquiz" style="display:none"><div class="qbox"><p class="shn">كويز من المحاضرات وبنك أسئلة الميدتيرم. اختار المحاضرة، ومستوى الصعوبة، وعدد الأسئلة.</p>'
       '<div class="qsel"><select id="qlec" onchange="quizStart()"><option value="all">كل المحاضرات</option>'+qopts+'</select></div>'
+      '<div class="qsel"><select id="qdiff" onchange="quizStart()"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="med">متوسط</option><option value="hard">صعب</option></select>'
+      '<select id="qnum" onchange="quizStart()"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤال</option><option value="20">٢٠ سؤال</option><option value="25">٢٥ سؤال</option><option value="30">٣٠ سؤال</option></select></div>'
       '<p class="shn" id="qcnt" style="margin:6px 0 0"></p>'
       '<button class="qbtn" onclick="quizStart()">ابدأ الكويز</button><div id="qarea"></div></div></div></div>'
       '<script src="modes.js"></script><script>window.SUBJ='+json.dumps(c["id"])+';window.SUBJ_TITLE='+json.dumps(c["title"])+';</script><script src="quiz-data.js"></script><script src="quizgen-data.js"></script><script src="quiztag-data.js"></script><script src="feat.js"></script>')

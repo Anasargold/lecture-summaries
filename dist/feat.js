@@ -68,34 +68,67 @@
     var bank=((window.QUIZ||{})[window.SUBJ]||[]).map(function(x,i){return {q:x.q,a:x.a,l:tags[String(i)]||0};});
     return bank.concat((window.QGEN||{})[window.SUBJ]||[]);
   }
+  function norm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+  function level(q){
+    var s=norm(q.q), a=norm(q.a), n=a.length;
+    var ask=/ليه|إزاي|ازاي|قارن|الفرق|امتى|إمتى|اشرح|عدّد|اذكر|وضّح|حلّل|رتّب/.test(s);
+    var multi=(a.match(/[،;؛]/g)||[]).length>=3;
+    if(ask||multi||n>100||/[0-9٠-٩]/.test(a))return 'hard';
+    if(n<=55)return 'easy';
+    return 'med';
+  }
+  var LNAME={easy:'سهل',med:'متوسط',hard:'صعب'};
   window.quizStart=function(){
     var area=document.getElementById('qarea');
     if(!area)return;
     var sel=document.getElementById('qlec'), want=sel?sel.value:'all';
+    var dsel=document.getElementById('qdiff'), diff=dsel?dsel.value:'all';
+    var nsel=document.getElementById('qnum'), wantN=nsel?(parseInt(nsel.value,10)||10):10;
+    var note=document.getElementById('qcnt');
     var all=allPool();
     var raw=(want==='all')?all:all.filter(function(x){return String(x.l)===String(want);});
     var seen={}, pool=[];
-    for(var z=0;z<raw.length;z++){var kk=String(raw[z].a||'').trim();if(seen[kk])continue;seen[kk]=1;pool.push(raw[z]);}
-    var cbox=document.getElementById('qcnt');
-    if(cbox)cbox.textContent=pool.length?(ar(pool.length)+' سؤال متاح على الاختيار ده'):'';
+    for(var z=0;z<raw.length;z++){
+      var kk=norm(raw[z].a); if(!kk||seen[kk])continue; seen[kk]=1;
+      var it={q:raw[z].q,a:raw[z].a,l:raw[z].l||0}; it.lv=level(it); pool.push(it);
+    }
     if(!pool.length){
       area.innerHTML='<p class="shn">مفيش أسئلة متسجلة على المحاضرة دي. اختار محاضرة تانية أو سيبها «كل المحاضرات».</p>';
+      if(note)note.textContent='';
       return;
     }
-    var idx=shuf(pool.map(function(_,i){return i;})).slice(0,Math.min(10,pool.length));
-    var allAns=all.map(function(x){return x.a;});
+    var pickPool=(diff==='all')?pool:pool.filter(function(x){return x.lv===diff;});
+    var cap=Math.min(wantN,pickPool.length);
+    if(note){
+      var t=ar(pool.length)+' سؤال متاح على الاختيار ده';
+      if(diff!=='all')t+=' — '+ar(pickPool.length)+' منهم مستوى '+LNAME[diff];
+      if(cap<wantN&&cap>0)t+='. طلبت '+ar(wantN)+' فالكويز '+ar(cap)+' سؤال، وده كل المتاح على المستوى ده من غير تكرار';
+      note.textContent=(cap>0)?t+'.':'';
+    }
+    if(!cap){
+      area.innerHTML='<p class="shn">مفيش أسئلة على المستوى ده في الاختيار الحالي. جرّب مستوى تاني، أو سيبها «كل المستويات».</p>';
+      return;
+    }
+    var idx=shuf(pickPool.map(function(_,i){return i;})).slice(0,cap);
+    var allAns=[], aSeen={};
+    for(var q=0;q<all.length;q++){var na=norm(all[q].a);if(!na||aSeen[na])continue;aSeen[na]=1;allAns.push(all[q].a);}
     CUR=idx.map(function(k){
-      var q=pool[k], opts=[q.a];
-      var others=shuf(allAns.filter(function(a){return a!==q.a;})).slice(0,3);
-      opts=shuf(opts.concat(others));
-      return {q:q.q,a:q.a,opts:opts,l:q.l||0};
+      var item=pickPool[k], opts=[item.a];
+      var bag=shuf(allAns.filter(function(a){return norm(a)!==norm(item.a);}));
+      for(var b=0;b<bag.length&&opts.length<4;b++){
+        var dup=false;
+        for(var o=0;o<opts.length;o++){if(cut(opts[o],160)===cut(bag[b],160))dup=true;}
+        if(!dup)opts.push(bag[b]);
+      }
+      opts=shuf(opts);
+      return {q:item.q,a:item.a,opts:opts,l:item.l||0,lv:item.lv};
     });
     var html='';
     for(var i=0;i<CUR.length;i++){
       html+='<div class="q" id="qq'+i+'"><span class="qt">'+(i+1)+'. '+esc(CUR[i].q)+'</span>';
       if(CUR[i].l)html+='<span class="qlec">من المحاضرة '+ar(CUR[i].l)+'</span>';
       for(var j=0;j<CUR[i].opts.length;j++){
-        html+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(cut(CUR[i].opts[j],120))+'</span></label>';
+        html+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(cut(CUR[i].opts[j],160))+'</span></label>';
       }
       html+='</div>';
     }
