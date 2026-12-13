@@ -150,7 +150,9 @@
       bag=bag.filter(function(c){return sim(c,item.a)<0.5;});
       for(var b=0;b<bag.length&&opts.length<4;b++){
         var dup=false;
-        for(var o=0;o<opts.length;o++){if(cut(opts[o],160)===cut(bag[b],160))dup=true;}
+        for(var o=0;o<opts.length;o++){
+          if(cut(opts[o],160)===cut(bag[b],160)||sim(opts[o],bag[b])>=0.5){dup=true;break;}
+        }
         if(!dup)opts.push(bag[b]);
       }
       opts=shuf(opts);
