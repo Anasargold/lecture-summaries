@@ -72,6 +72,18 @@
     return bank.concat((window.QGEN||{})[window.SUBJ]||[]);
   }
   function norm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+  function authPool(){
+    var src=(window.QLV||{})[window.SUBJ]||[];
+    var out=[];
+    for(var i=0;i<src.length;i++){
+      var x=src[i];
+      if(!x||!x.opts||x.opts.length!==4)continue;
+      var a=x.opts[x.a];
+      if(!a)continue;
+      out.push({q:x.q,a:a,opts:x.opts.slice(),l:x.l||0,lv:x.lv,why:x.why||'',auth:true});
+    }
+    return out;
+  }
   function level(q){
     var s=norm(q.q), a=norm(q.a), n=a.length;
     var ask=/ليه|إزاي|ازاي|قارن|الفرق|امتى|إمتى|اشرح|عدّد|اذكر|وضّح|حلّل|رتّب/.test(s);
@@ -108,6 +120,7 @@
     if(nsel&&String(wantN)!==String(nsel.value))nsel.value=wantN;
     var note=document.getElementById('qcnt');
     var all=allPool();
+    var auth=authPool().filter(function(x){return want==='all'||String(x.l)===String(want);});
     var raw=(want==='all')?all:all.filter(function(x){return String(x.l)===String(want);});
     var junk=/مدة الفيديو|فيديو المحاضرة|الفيديو|المنصة|الشيت|شيت|الكويز|كويز|الامتحان|امتحان|المحاضرة القادمة|سلايد|باوربوينت/;
     var seen={}, seenQ={}, pool=[];
@@ -123,10 +136,27 @@
       if(note)note.textContent='';
       return;
     }
-    var pickPool=(diff==='all')?pool:pool.filter(function(x){return x.lv===diff;});
+    var cand=pool.slice();
+    if(auth.length){
+      var seenQ2={};
+      for(var cq=0;cq<cand.length;cq++)seenQ2[norm(cand[cq].q)]=1;
+      for(var aq=auth.length-1;aq>=0;aq--){
+        var it2=auth[aq];
+        if(seenQ2[norm(it2.q)])continue;
+        seenQ2[norm(it2.q)]=1;
+        cand.unshift(it2);
+      }
+    }
+    var pickPool;
+    if(diff==='all'){
+      pickPool=cand;
+    }else{
+      var ap=auth.filter(function(x){return x.lv===diff;});
+      pickPool=ap.length?ap:pool.filter(function(x){return x.lv===diff;});
+    }
     var cap=Math.min(wantN,pickPool.length);
     if(note){
-      var t=ar(pool.length)+' سؤال متاح على الاختيار ده';
+      var t=ar(cand.length)+' سؤال متاح على الاختيار ده';
       if(diff!=='all')t+=' — '+ar(pickPool.length)+' منهم مستوى '+LNAME[diff];
       if(cap<wantN&&cap>0)t+='. طلبت '+ar(wantN)+' فالكويز '+ar(cap)+' سؤال، وده كل المتاح على المستوى ده من غير تكرار';
       note.textContent=(cap>0)?t+'.':'';
@@ -153,6 +183,7 @@
     }
     CUR=idx.map(function(k){
       var item=pickPool[k], opts=[item.a];
+      if(item.auth){return {q:item.q,a:item.a,opts:item.opts.slice(),l:item.l||0,lv:item.lv,why:item.why||''};}
       var same=[], other=[];
       for(var c=0;c<allAns.length;c++){
         var ca=allAns[c]; if(norm(ca)===norm(item.a))continue;
