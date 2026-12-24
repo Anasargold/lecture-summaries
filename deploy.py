@@ -44,7 +44,7 @@ for f in FILES:
     files.append({'file': f, 'sha': d, 'size': size})
     files.append({'file': 'src/' + f, 'sha': d, 'size': size})
 
-payload = json.dumps({'name': 'zakerha', 'project': PROJ, 'target': 'production', 'files': files}).encode()
+payload = json.dumps({'name': os.environ.get('DEPLOY_NAME','zakerha-site'), 'project': PROJ, 'target': 'production', 'files': files}).encode()
 try:
     st, out = req('https://api.vercel.com/v13/deployments?forceNew=1', data=payload, method='POST',
                   headers={'Content-Type': 'application/json'})
