@@ -7,8 +7,8 @@ elif os.path.exists(_vp):
     TOKEN = open(_vp).read().strip()
 else:
     sys.exit('no VERCEL_TOKEN env and no vault token path')
-PROJ = os.environ.get('VERCEL_PROJECT_ID','prj_yQFaNCiipQHt3Qx7WwxY6LdCYHhL')
-TEAM = os.environ.get('VERCEL_TEAM_ID','team_DxWzAeOqXVHA6hRRLoVMn3DS')
+PROJ = os.environ.get('VERCEL_PROJECT_ID','prj_d78pevBbyHAuRItUSXDPRPGCCZ68')
+TEAM = os.environ.get('VERCEL_TEAM_ID','team_pHS5Np0ZmlAuAAHjzQncZWR3')
 SRC = os.environ.get('SRC') or os.path.dirname(os.path.abspath(__file__))
 FILES = ['index.html', 'ask.html', 'business.html', 'economics.html', 'english.html',
          'law.html', 'accounting.html', 'quizzes.html', 'notes.html', 'mistakes.html',

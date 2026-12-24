@@ -25,5 +25,8 @@ def projects(team=None):
 allp = projects(None)
 for x in teams:
     allp += projects(x.get('id'))
+for pid in ['prj_d78pevBbyHAuRItUSXDPRPGCCZ68','prj_otiyjUc8Z0eHdFtDo4f6jWdWjt2t']:
+    s2,dd=get('https://api.vercel.com/v9/projects/'+pid+'?teamId=team_pHS5Np0ZmlAuAAHjzQncZWR3')
+    print('proj-detail', pid, s2, dd.get('name'), [a.get('alias') or a.get('domain') for a in (dd.get('alias') or [])][:10], [d0.get('name') for d0 in (dd.get('domains') or [])][:10])
 hit=[p for p in allp if 'zakerha' in (p.get('name') or '').lower() or p.get('id')=='prj_CJSQVBJ1PqeI79kSWFOkRQ8e4Qrv']
 print('HIT', [(p.get('id'), p.get('name'), p.get('accountId')) for p in hit])
