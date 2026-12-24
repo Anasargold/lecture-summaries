@@ -7,7 +7,8 @@ elif os.path.exists(_vp):
     TOKEN = open(_vp).read().strip()
 else:
     sys.exit('no VERCEL_TOKEN env and no vault token path')
-PROJ = 'prj_CJSQVBJ1PqeI79kSWFOkRQ8e4Qrv'
+PROJ = os.environ.get('VERCEL_PROJECT_ID','prj_yQFaNCiipQHt3Qx7WwxY6LdCYHhL')
+TEAM = os.environ.get('VERCEL_TEAM_ID','team_DxWzAeOqXVHA6hRRLoVMn3DS')
 SRC = os.environ.get('SRC') or os.path.dirname(os.path.abspath(__file__))
 FILES = ['index.html', 'ask.html', 'business.html', 'economics.html', 'english.html',
          'law.html', 'accounting.html', 'quizzes.html', 'notes.html', 'mistakes.html',
@@ -58,7 +59,7 @@ for f in FILES:
 
 payload = json.dumps({'name': os.environ.get('DEPLOY_NAME','zakerha-site'), 'project': PROJ, 'target': 'production', 'files': files}).encode()
 try:
-    st, out = req('https://api.vercel.com/v13/deployments?forceNew=1', data=payload, method='POST',
+    st, out = req('https://api.vercel.com/v13/deployments?forceNew=1&teamId=' + TEAM, data=payload, method='POST',
                   headers={'Content-Type': 'application/json'})
 except urllib.error.HTTPError as e:
     body = e.read().decode('utf-8', 'replace')
