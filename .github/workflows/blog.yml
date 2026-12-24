@@ -1,0 +1,13 @@
+name: blog
+on:
+  push:
+    paths: ['blog.py', '.github/workflows/blog.yml']
+  workflow_dispatch:
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 blog.py
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
