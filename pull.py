@@ -28,14 +28,19 @@ print('PICK', uid)
 s, fs = g('https://api.vercel.com/v6/deployments/%s/files?teamId=%s' % (uid, TEAM))
 print('files', s, len(fs) if isinstance(fs, list) else fs)
 out = {}
-for f in fs if isinstance(fs, list) else []:
-    if f.get('type') != 'file':
-        continue
-    st, body = g('https://api.vercel.com/v7/deployments/%s/files/%s?teamId=%s' % (uid, f['uid'], TEAM), raw=True)
-    if st == 200:
-        out[f['name']] = body
-    else:
-        print('FAIL', f['name'], st, body[:120])
+def walk(nodes, prefix=''):
+    for f in nodes:
+        nm = (prefix + '/' if prefix else '') + f.get('name', '')
+        if f.get('type') == 'directory':
+            print(' DIR', nm, len(f.get('children') or []))
+            walk(f.get('children') or [], nm)
+            continue
+        st, body = g('https://api.vercel.com/v7/deployments/%s/files/%s?teamId=%s' % (uid, f['uid'], TEAM), raw=True)
+        if st == 200:
+            out[nm] = body
+        else:
+            print('FAIL', nm, st, body[:150])
+walk(fs if isinstance(fs, list) else [])
 print('downloaded', len(out), sum(len(v) for v in out.values()))
 for n, b in out.items():
     p = os.path.join('orig', n)
