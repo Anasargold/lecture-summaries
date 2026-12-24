@@ -1,0 +1,13 @@
+name: promote
+on:
+  push:
+    paths: ['promote.py', '.github/workflows/promote.yml']
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 promote.py
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
