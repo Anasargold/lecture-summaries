@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الفاينل — إدارة الأعمال | ذاكرها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c14;--panel:#0e1622;--line:#1e2b3c;--txt:#eaf2ff;--soft:#9fb6d4;--mint:#2ee6c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 'Tajawal',system-ui,Tahoma,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt)}
+.brand .lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--mint),#3aa0ff);display:grid;place-items:center;color:#04202a;font-weight:700}
+.brand b{font-size:18px}.brand small{display:block;color:var(--soft);font-size:12px}
+.nav a{color:var(--soft);text-decoration:none;font-size:14px;margin-inline-start:14px}
+.nav a:hover{color:var(--mint)}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--soft);font-size:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+video{width:100%;border-radius:12px;background:#000;display:block}
+.bar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bar button{background:#12203a;color:#e8f0ff;border:1px solid #2c3e60;border-radius:9px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.bar button:disabled{opacity:.45;cursor:default}
+.pos{color:var(--soft);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#0f1b30;color:#cfe0ff;border:1px solid #24395c;border-radius:8px;min-width:36px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:#123a34;border-color:var(--mint);color:var(--mint)}
+.chip.soon{opacity:.4;cursor:not-allowed}
+.list{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b1420;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .t{font-size:15px}
+.row .m{color:var(--soft);font-size:13px}
+.badge{font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--soft)}
+.badge.ok{border-color:var(--mint);color:var(--mint)}
+.foot{color:#6f7f99;font-size:12px;margin-top:26px;text-align:center}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a class="brand" href="index.html"><span class="lg">ذ</span><span><b>ذاكرها</b><small>إدارة الأعمال</small></span></a>
+<div><a href="business.html">إدارة الأعمال</a><a href="index.html">المواد</a></div></div>
+<h1>مراجعة الفاينل — إدارة الأعمال</h1>
+<div class="sub">حل كل أسئلة المراجعة بالترتيب: اختيار من متعدد، ثم صح/غلط، ثم الأسئلة المقالية · ١٣ جزء</div>
+<div class="card">
+<video id="v" controls playsinline preload="metadata"></video>
+<div class="bar"><button id="prev">السابق</button><button id="next">التالي</button><span class="pos" id="pos"></span></div>
+<div class="chips" id="chips"></div>
+</div>
+<div class="card"><div class="list" id="list"></div></div>
+<div class="foot">المحتوى خاص بمنصة ذاكرها</div>
+</div>
+<script>
+var PARTS=[{"n":"01","url":"https://zakerha-biz.pages.dev/videos/biz-final-p01.mp4","dur":348.51},
+{"n":"02","url":"https://zakerha-biz.pages.dev/videos/biz-final-p02.mp4","dur":363.2},
+{"n":"03","url":"https://zakerha-biz.pages.dev/videos/biz-final-p03.mp4","dur":360.45},
+{"n":"04","url":"https://zakerha-biz.pages.dev/videos/biz-final-p04.mp4","dur":363.22},
+{"n":"05","url":"https://zakerha-biz.pages.dev/videos/biz-final-p05.mp4","dur":373.43},
+{"n":"06","url":"https://zakerha-biz.pages.dev/videos/biz-final-p06.mp4","dur":454.02},
+{"n":"07","url":null,"dur":0},
+{"n":"08","url":null,"dur":0},
+{"n":"09","url":null,"dur":0},
+{"n":"10","url":null,"dur":0},
+{"n":"11","url":null,"dur":0},
+{"n":"12","url":null,"dur":0},
+{"n":"13","url":null,"dur":0}];
+var i=0,v=document.getElementById('v'),pos=document.getElementById('pos'),chips=document.getElementById('chips'),list=document.getElementById('list');
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){
+  var p=PARTS[i];
+  pos.textContent='الجزء '+(i+1)+' من '+PARTS.length+(p.url?' · '+fmt(p.dur):' · قريبًا');
+  Array.prototype.forEach.call(chips.children,function(c,k){c.classList.toggle('on',k===i)});
+  document.getElementById('prev').disabled=(i===0);
+  document.getElementById('next').disabled=(i===PARTS.length-1);
+}
+function go(k,play){
+  if(k<0||k>=PARTS.length)return;i=k;var p=PARTS[i];
+  if(!p.url){v.removeAttribute('src');v.load();paint();return;}
+  v.src=p.url;try{v.load()}catch(e){}paint();
+  if(play){var q=v.play();if(q&&q.catch)q.catch(function(){})}
+}
+PARTS.forEach(function(p,k){
+  var b=document.createElement('button');b.type='button';b.className='chip'+(p.url?'':' soon');b.textContent=(k+1);
+  b.onclick=function(){go(k,!v.paused)};chips.appendChild(b);
+  var r=document.createElement('div');r.className='row';
+  r.innerHTML='<span class="t">الجزء '+(k+1)+'</span><span class="m">'+(p.url?fmt(p.dur):'—')+'</span><span class="badge '+(p.url?'ok':'')+'">'+(p.url?'جاهز':'قريبًا')+'</span>';
+  list.appendChild(r);
+});
+v.addEventListener('ended',function(){if(i+1<PARTS.length&&PARTS[i+1].url)go(i+1,true)});
+document.getElementById('prev').onclick=function(){go(i-1,!v.paused)};
+document.getElementById('next').onclick=function(){go(i+1,!v.paused)};
+go(0,false);
+</script></body></html>
