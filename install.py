@@ -59,8 +59,17 @@ if '"final"' not in html.split('</script>')[0][:0]:
 marker = '<div id="mfin" style="display:none">'
 assert marker in html2, 'mfin marker'
 block = (marker + '<div class="vidbox" style="margin:16px 0 22px">'
-         '<div class="zkp" data-lec="final"></div>'
-         '<div style="margin-top:8px;font-size:14px;color:#8fa3c8">شرح المراجعة كاملة بالفيديو</div></div>')
+         '<div style="margin-bottom:8px;font-size:14px;color:#9fb6d4">شرح المراجعة كاملة بالفيديو — 13 جزء</div>'
+         '<div class="zkp" data-lec="final"></div></div>')
+scroll = ('<script>(function(){var OFF=64;function go(){var e=document.getElementById("mfin");'
+          'if(!e||e.style.display==="none")return;'
+          'var y=e.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-OFF;'
+          'try{window.scrollTo({top:y,behavior:"smooth"});}catch(x){window.scrollTo(0,y);}}'
+          'document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".mode");'
+          'if(b&&b.getAttribute("data-m")==="fin"){setTimeout(go,80);}},true);'
+          'window.addEventListener("hashchange",function(){if((location.hash||"").indexOf("#fin")===0)setTimeout(go,80);});'
+          'if((location.hash||"").indexOf("#fin")===0)setTimeout(go,400);})();</script>')
+html2 = html2.replace('</body>', scroll + '</body>', 1)
 html2 = html2.replace(marker, block, 1)
 print('PATCH_OK len %d -> %d  zkp_blocks=%d  final_key=%d' % (
     len(html), len(html2), html2.count('data-lec="final"'), html2.count('"final":')))
