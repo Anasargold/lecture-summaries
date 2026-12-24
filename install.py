@@ -76,14 +76,17 @@ for n, b in files.items():
         print('UPLOAD_FAIL', n, st, out)
 print('UPLOADED', len(shas))
 
+REL = [n[len('src/'):] for n in sorted(shas)]
+print('REL_SAMPLE', REL[:5])
 payload = json.dumps({'name': 'zakerha', 'project': PROJ, 'files': [
-    {'file': n, 'sha': shas[n][0], 'size': shas[n][1]} for n in sorted(shas)]}).encode()
+    {'file': n[len('src/'):], 'sha': shas[n][0], 'size': shas[n][1]} for n in sorted(shas)]}).encode()
 st, out = g('https://api.vercel.com/v13/deployments?forceNew=1&teamId=' + TEAM, data=payload, method='POST',
             headers={'Content-Type': 'application/json'})
 print('DEPLOY', st, json.dumps(out)[:600] if st != 200 else (out.get('uid'), out.get('url'), out.get('target')))
 if st != 200:
     raise SystemExit('deploy create failed')
-duid = out['uid']
+duid = out.get('uid') or out.get('id')
+print('DUID', duid)
 for i in range(30):
     s2, dd = g('https://api.vercel.com/v13/deployments/%s?teamId=%s' % (duid, TEAM))
     st2 = dd.get('readyState') or dd.get('status')
