@@ -45,8 +45,13 @@ for f in FILES:
     files.append({'file': 'src/' + f, 'sha': d, 'size': size})
 
 payload = json.dumps({'name': 'zakerha', 'project': PROJ, 'target': 'production', 'files': files}).encode()
-st, out = req('https://api.vercel.com/v13/deployments?forceNew=1', data=payload, method='POST',
-              headers={'Content-Type': 'application/json'})
+try:
+    st, out = req('https://api.vercel.com/v13/deployments?forceNew=1', data=payload, method='POST',
+                  headers={'Content-Type': 'application/json'})
+except urllib.error.HTTPError as e:
+    body = e.read().decode('utf-8', 'replace')
+    print('deploy-fail', e.code, body[:1500])
+    raise SystemExit(1)
 d = json.loads(out)
 print('deploy', st, d.get('id'), d.get('url'), d.get('readyState') or d.get('status'))
 open('/tmp/dpl.json','wb').write(out)
