@@ -25,6 +25,18 @@ def req(url, data=None, method=None, headers=None):
         return resp.status, body
 
 
+
+try:
+    st, out = req('https://api.vercel.com/v9/projects/%s' % PROJ)
+    print('project-probe', st, out[:300])
+except urllib.error.HTTPError as e:
+    print('project-probe-fail', e.code, e.read()[:300])
+try:
+    st, out = req('https://api.vercel.com/v2/user')
+    print('user-probe', st, out[:200])
+except urllib.error.HTTPError as e:
+    print('user-probe-fail', e.code, e.read()[:200])
+
 shas = {}
 for f in FILES:
     p = os.path.join(SRC, f)
