@@ -1,13 +1,13 @@
 name: probe
 on:
   push:
-    paths: ['probe2.py', '.github/workflows/probe.yml']
+    paths: ['probe2.py', 'probe3.py', '.github/workflows/probe.yml']
   workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe2.py
+      - run: python3 probe3.py
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
